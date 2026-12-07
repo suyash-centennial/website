@@ -5,7 +5,7 @@ office: "Japan International Cooperation Agency"
 line: "Research and Analysis"
 economic: true
 start: 2012
-end: 2012
+end: 2013
 region: "Indonesia, the Philippines and Vietnam"
 team: [anil-sood]
 sectors: ["Agriculture and rural development"]
@@ -23,3 +23,11 @@ The study assessed the performance of the agricultural sector in Indonesia, the 
 ## Services provided
 
 Past performance and future scenarios were analyzed with the Centennial Group's Growth Projections Model, adapted to the needs of the agricultural sector. The modeling combined a macroeconomic analysis of future scenarios at the global level and for the three countries with country-level analysis of future total factor productivity, agricultural production and changes in national food consumption. IFPRI's IMPACT model, and for the Philippines the AMPLE model, were used as a countercheck. The team included country experts for Indonesia, the Philippines and Vietnam.
+
+## Reports
+
+- [ASEAN Dynamism: Agricultural Transformation and Food Security, regional report (September 2012)](/reports/asean-2040.pdf)
+- [Overview Report (January 2013)](/reports/asean-2040-overview.pdf)
+- [Indonesia Country Study (January 2013)](/reports/asean-2040-indonesia.pdf)
+- [Philippines Country Study (January 2013)](/reports/asean-2040-philippines.pdf)
+- [Vietnam Country Study (January 2013)](/reports/asean-2040-vietnam.pdf)
