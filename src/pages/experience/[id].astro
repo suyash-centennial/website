@@ -21,7 +21,7 @@ const pdf = reportFor(a.id);
 const related = (await publishedAssignments()).filter((x) => x.id !== a.id && x.data.client === d.client).slice(0, 5);
 ---
 <Base title={d.title} description={`${d.title}. ${d.office ?? d.client}. Centennial Advisory.`}>
-  <PageHero title={d.title} crumb={{ href: '/experience/', label: 'Experience' }}>
+  <PageHero title={d.title} crumb={{ href: '/experience/', label: 'Our Work' }}>
     <div class="meta">
       <span>{d.client}</span>
       {d.office && <span>{d.office}</span>}

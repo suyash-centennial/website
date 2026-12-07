@@ -11,7 +11,7 @@ team: []
 
 ## The assignment
 
-The assessment provides a snapshot of the organizational performance of the Caribbean Development Bank, considering the organization's history, mission, context, trajectory and journey, using the MOPAN methodology. The assessment covers four dimensions of organisational effectiveness: strategic management, examining how effectively long-term objectives are aligned with the mandate and translated into concrete action plans; operational management, gauging how internal processes, structures and resource allocation strategies align with the mission; relationship management, examining the capacity to foster partnerships and collaborations with governments, non-governmental organisations and the private sector; and performance management and results, exploring performance measurement mechanisms and the ability to demonstrate tangible results.
+The assessment provides a snapshot of the organizational performance of the Caribbean Development Bank, considering the organization's history, mission, context, trajectory and journey, using the MOPAN methodology. The assessment covers four dimensions of organizational effectiveness: strategic management, examining how effectively long-term objectives are aligned with the mandate and translated into concrete action plans; operational management, gauging how internal processes, structures and resource allocation strategies align with the mission; relationship management, examining the capacity to foster partnerships and collaborations with governments, non-governmental organizations and the private sector; and performance management and results, exploring performance measurement mechanisms and the ability to demonstrate tangible results.
 
 ## Services provided
 

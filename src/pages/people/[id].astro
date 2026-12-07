@@ -16,7 +16,7 @@ const photo = photoFor(p.id);
 const work = (await publishedAssignments()).filter((a) => a.data.team.some((t) => t.id === p.id));
 ---
 <Base title={p.data.name} description={`${p.data.name}, ${p.data.role}. ${p.data.summary}`}>
-  <PageHero title={p.data.name} lede={p.data.role} crumb={{ href: '/people/', label: 'People' }} />
+  <PageHero title={p.data.name} lede={p.data.role} crumb={{ href: '/people/', label: 'Our People' }} />
   <section class="band">
     <div class="wrap">
       <div class="profile">

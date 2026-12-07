@@ -4,17 +4,18 @@ export const SITE = {
   // Keep false until launch so search engines skip the preview. Set true when the real domain goes live.
   indexable: false,
   description:
-    'Centennial Advisory provides high-quality advisory, analytical and evaluation services.',
+    'Centennial Advisory provides strategic and policy advice, independent evaluation and rigorous analysis to multilateral development banks, United Nations agencies, global funds, governments and other development partners.',
   location: 'Washington DC',
   email: 'contact@centennial-advisory.com',
 };
 
 export const NAV = [
-  { href: '/about/', label: 'About' },
-  { href: '/services/', label: 'Services' },
-  { href: '/experience/', label: 'Experience' },
-  { href: '/publications/', label: 'Publications' },
-  { href: '/people/', label: 'People' },
+  { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About Us' },
+  { href: '/services/', label: 'Our Expertise' },
+  { href: '/experience/', label: 'Our Work' },
+  { href: '/people/', label: 'Our People' },
+  { href: '/publications/', label: 'Insights & Publications' },
   { href: '/contact/', label: 'Contact' },
 ];
 

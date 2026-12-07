@@ -9,7 +9,7 @@ import { SITE } from '../site';
 
 interface Props { title?: string; description?: string; }
 const { title, description = SITE.description } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Independent evaluation and advisory services`;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Strengthening Institutions, Advancing Development Impact`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>

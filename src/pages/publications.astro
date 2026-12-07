@@ -4,13 +4,22 @@ import PageHero from '../components/PageHero.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { PUBLICATIONS, GROUPS } from '../data/publications';
 import Cover from '../components/Cover.astro';
+import LatestPubs from '../components/LatestPubs.astro';
 import { reportFor } from '../lib';
 const linkFor = (p: { assignment?: string; url: string }) => reportFor(p.assignment) ?? p.url;
 ---
-<Base title="Publications" description="Published reports, evaluations and books from Centennial assignments for MOPAN, the African Development Bank, IFAD, JICA and the Infrastructure Consortium for Africa.">
-  <PageHero title="Publications" />
+<Base title="Insights & Publications" description="Published reports, evaluations and books from Centennial assignments for MOPAN, the African Development Bank, IFAD, JICA and the Infrastructure Consortium for Africa.">
+  <PageHero title="Insights & Publications" lede="Centennial contributes to the evolving development discourse through independent evaluations, institutional assessments, economic research and policy analysis.">
+    <p class="lede2">Our work generates evidence and insights that support institutional learning, inform strategic decision-making and contribute to a better understanding of development challenges. Explore selected published reports, studies, books and perspectives reflecting the breadth of our expertise.</p>
+  </PageHero>
+  <section class="band">
+    <div class="wrap">
+      <h2 style="margin-bottom:34px">Latest publications</h2>
+      <LatestPubs desc />
+    </div>
+  </section>
   {GROUPS.map((g, i) => (
-    <section class={`band ${i % 2 ? 'stone' : ''}`}>
+    <section class={`band ${i % 2 ? '' : 'stone'}`}>
       <div class="wrap">
         <div class="split">
           <div>

@@ -3,13 +3,27 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../site';
 ---
-<Base title="Contact" description="Contact Centennial Advisory in Washington DC.">
-  <PageHero title="Contact" lede="Centennial Advisory, Washington DC." />
+<Base title="Contact" description="Work with Centennial Advisory, Washington DC.">
+  <PageHero title="Work with Us" lede="Centennial welcomes opportunities to collaborate with development institutions, research organizations and development professionals.">
+    <p class="lede2">Whether you are seeking independent evaluation, strategic advisory services, specialized expertise or analytical support, we would welcome the opportunity to discuss your requirements and explore how Centennial can contribute.</p>
+  </PageHero>
   <section class="band">
     <div class="wrap">
       <div class="contact-grid">
         <div class="card"><h2>Email</h2><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
         <div class="card"><h2>Location</h2><p>{SITE.location}</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band stone" id="experts">
+    <div class="wrap">
+      <div class="split">
+        <h2>Join Our Expert Network</h2>
+        <div>
+          <p>Centennial is committed to expanding its network of experienced development professionals, independent evaluators, sector specialists and research and analytical experts.</p>
+          <p>We welcome expressions of interest from professionals who share our commitment to independence, analytical excellence and development impact.</p>
+          <a class="button" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Expert network: expression of interest')}`}>Send your CV</a>
+        </div>
       </div>
     </div>
   </section>

@@ -8,13 +8,15 @@ import { EXPERTS } from '../../data/experts';
 const experts = [...EXPERTS].sort((a, b) => a.sort.localeCompare(b.sort));
 const people = await sortedPeople();
 ---
-<Base title="People" description="Centennial Advisory's leadership and senior experts, including former Vice Presidents and Directors of multilateral development banks.">
-  <PageHero title="People" lede="Centennial's experts bring together an extensive and unique blend of experience in high-level policy and strategy formulation at the institutional, national and international levels." />
+<Base title="Our People" description="Centennial Advisory's leadership and network of experts: former senior executives of international development institutions, independent evaluators, economists, sector specialists and regional experts.">
+  <PageHero title="Our People" lede="Centennial's people are its principal asset. Our strength lies in bringing together complementary expertise, diverse institutional perspectives and extensive development experience." />
   <section class="band">
     <div class="wrap">
-      <p style="margin-bottom:30px">Centennial operates through a core leadership team supported by an extensive network of senior and regional experts, including former Vice Presidents and Directors of MDBs.</p>
+      <div class="people-intro">
+        <p>Our network includes former senior executives of international development institutions, experienced independent evaluators, economists, sector specialists, governance and finance professionals, and regional and national experts.</p>
+        <p>Supported by a core leadership, management and analytical team, we assemble multidisciplinary teams tailored to each engagement, combining senior-level experience with contemporary analytical and methodological capabilities.</p>
+      </div>
       <ul class="people">{people.map((p) => <PersonCard p={p} />)}</ul>
-      <p class="note" style="margin-top:30px">This model ensures both agility and depth, deploying multi-disciplinary teams while maintaining consistent quality and client engagement.</p>
     </div>
   </section>
   <section class="band stone" aria-labelledby="experts">

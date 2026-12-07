@@ -6,8 +6,12 @@ import AssignmentRow from '../components/AssignmentRow.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { publishedAssignments } from '../lib';
 const all = await publishedAssignments();
-const by = (line: string) => all.filter((a) => a.data.line === line && a.data.client !== 'OECD / MOPAN').slice(0, 6);
 const pick = (ids: string[]) => ids.map((id) => all.find((a) => a.id === id)).filter(Boolean) as typeof all;
+const FINANCE = ['isdb-capital-increase', 'itfc-callable-capital', 'ifad-cofinancing-strategy', 'gci-adf-commitments', 'ndf-infrastructure-fund'];
+const MOPAN = ['mopan-cdb', 'mopan-uncdf', 'mopan-asdb', 'mopan-ebrd', 'mopan-ifad', 'mopan-world-bank'];
+const evals = all.filter((a) => a.data.line === 'Evaluation' && a.data.client !== 'OECD / MOPAN').slice(0, 6);
+const strategy = all.filter((a) => a.data.line === 'Advisory' && !FINANCE.includes(a.id)).slice(0, 6);
+const research = all.filter((a) => a.data.line === 'Research and Analysis').slice(0, 6);
 const SECTORS = [
   'Agriculture and rural development',
   'Climate change and environment',
@@ -18,94 +22,96 @@ const SECTORS = [
   'Health',
   'Governance and public sector management',
 ];
-
-const S: { id: string; t: string; band: string; intro: string[]; listHead: string; list: string[]; ids?: string[] }[] = [
+const S = [
   {
-    id: 'evaluation', t: 'Evaluation', band: '',
+    id: 'evaluation', t: 'Independent Evaluation and Institutional Assessments', band: '',
     intro: [
-      'Evaluations assess the relevance, coherence, effectiveness, efficiency and sustainability of development interventions in line with OECD-DAC criteria and ECG good practice standards. Increasingly, they are used not only to establish accountability but to determine best practice and generate recommendations that inform strategic decision-making.',
-      'Centennial conducts evaluations in close collaboration with the independent evaluation functions that commission them, and integrates their review mechanisms, including internal peer reviewers and Evaluation Reference Groups, into its own quality assurance process.',
+      'Centennial undertakes independent evaluations and institutional assessments to strengthen accountability, promote learning and inform strategic decision-making.',
+      'Our teams combine extensive evaluation experience with a deep understanding of development institutions, their governance arrangements and operational environments. We apply internationally recognized evaluation criteria and methodologies, including OECD-DAC, ECG and MOPAN frameworks, as appropriate.',
     ],
-    listHead: 'Centennial evaluates',
+    listHead: 'Our evaluation services include',
     list: [
-      'The efficiency and effectiveness of development organizations',
-      'Corporate policies, strategies and their implementation',
-      'Country and regional strategies',
-      'Development programs, funds and projects, at portfolio and individual level',
-      'Project completion reports, through independent validation',
-      'Resource mobilization processes and replenishment commitments',
-      'The performance of multilateral organisations, under the MOPAN methodology',
+      'Institutional performance and organizational effectiveness assessments',
+      'Corporate, thematic and sector-wide evaluations',
+      'Country and regional strategy evaluations',
+      'Program, portfolio and project evaluations',
+      'Evaluation of policies, strategies and operational processes',
+      'Evaluation syntheses and evidence reviews',
+      'Independent validation of project performance and results',
+      'Review of evaluation policies, strategies, work programs and systems',
     ],
+    items: evals, more: '/experience/?line=Evaluation',
   },
   {
-    id: 'advisory', t: 'Advisory', band: 'stone',
+    id: 'strategy', t: 'Strategy, Governance and Institutional Effectiveness', band: 'stone',
     intro: [
-      'Centennial advises the leadership of multilateral development institutions on strategy, institutional reform, and development effectiveness. Its senior experts bring first-hand understanding of MDB governance, strategy, organizational reform, development finance, and institutional performance.',
+      'Centennial advises the leadership, governing bodies and management of development institutions on strategic positioning, institutional reform and operational effectiveness.',
+      'Drawing on extensive experience in development operations, governance and institutional management, we help organizations respond to evolving priorities, strengthen their systems and processes, and improve organizational performance.',
     ],
-    listHead: 'Areas of advice',
+    listHead: 'Our advisory services include',
     list: [
-      'Corporate strategy formulation and mid-term reviews',
-      'Design and evaluation of results management and measurement frameworks',
-      'Results-based allocation of resources',
-      'Quality assurance systems for programs and projects',
-      'Budget reform to align budgets with strategic priorities and results',
-      'Portfolio review and restructuring policy',
-      'Strategic workforce planning and staffing reviews',
-      'Board processes, procedures and practices',
-      'Evaluation policy and strategy',
+      'Corporate strategies and strategic reviews',
+      'Governance and institutional reform',
+      'Organizational design and functional reviews',
+      'Operational policies and business processes',
+      'Results management and performance measurement frameworks',
+      'Strategic workforce planning and human resource management',
+      'Budget reform and alignment of resources with strategic priorities',
+      'Quality assurance and portfolio management systems',
+      'Evaluation policies and strategies',
     ],
+    items: strategy, more: '/experience/?line=Advisory',
   },
   {
-    id: 'financing', t: 'Financing and Resource Mobilization', band: '',
+    id: 'finance', t: 'Development Finance and Resource Mobilization', band: '',
     intro: [
-      'Centennial advises development institutions on mobilizing and managing the resources that finance their operations, from capital increases and fund replenishments to co-financing and new financing vehicles. Its experts include a former Treasurer of the World Bank, a former World Bank Vice President for Strategy and Resource Management, and a former manager of IDA resource mobilization.',
+      'Centennial provides strategic and analytical advice to development institutions on financing, resource mobilization and the effective allocation of resources.',
+      'Our experts bring extensive experience in the financial architecture, treasury operations and resource mobilization mechanisms of international development institutions.',
     ],
-    listHead: 'Areas of work',
+    listHead: 'Our services include',
     list: [
-      'Capital increases and replenishment commitments',
-      'Co-financing strategies',
-      'Design of national and regional financing funds',
-      'Financial policy and risk management',
-      'Budget reform and resource allocation',
+      'General capital increases and fund replenishments',
+      'Development financing strategies and instruments',
+      'Co-financing and innovative financing mechanisms',
+      'Private sector engagement and capital mobilization',
+      'Climate and sustainable development finance',
+      'Financial policy, risk management and resource allocation',
+      'Design of national, regional and thematic financing mechanisms',
     ],
-    ids: ['gci-adf-commitments', 'ifad-cofinancing-strategy', 'ndf-infrastructure-fund', 'ten-year-strategy-mtr'],
+    items: pick(FINANCE),
   },
   {
-    id: 'research', t: 'Research and Analysis', band: 'stone',
+    id: 'research', t: 'Economic Research, Policy and Analytics', band: 'stone',
     intro: [
-      'Centennial provides analytical support to development institutions, including portfolio and data analysis, benchmarking studies, and the preparation of corporate and financing reports. Its analysts work with qualitative and quantitative tools to produce multiple lines of evidence for evaluations and institutional reviews.',
-      'Centennial also carries forward the Centennial Group\'s economic research and policy work on long-term development, macroeconomic outlooks, debt sustainability, and infrastructure investment and finance. Its teams combine economic, financial and social data from reputable and original sources with the Centennial Group\'s in-house model of the global economy, which projects real GDP growth as a function of labor force, capital stock and total factor productivity. Findings have been presented at the TICAD V and TICAD VI Summits, the AfDB Annual Meetings, the Annual Meetings of the Infrastructure Consortium for Africa, and the Emerging Markets Forum.',
+      'Centennial undertakes economic research, policy analysis and institutional diagnostics to support evidence-based decision-making.',
+      "Building on the Centennial Group's extensive economic research and analytical experience, our teams combine quantitative and qualitative methodologies to examine development challenges, emerging trends and institutional performance.",
     ],
-    listHead: 'Research and analytical work',
+    listHead: 'Our services include',
     list: [
-      'Portfolio analysis and performance reviews',
-      'Benchmarking against peer institutions',
-      'Corporate annual reports',
-      'Comparative studies of governance processes and practices',
-      'Survey design and analysis',
-      'Long-term growth scenarios and development outlooks',
-      'Macroeconomic analysis, financial programming and debt sustainability analysis',
-      'Economic and social impact of infrastructure investment',
-      'Infrastructure financing trends and the design of infrastructure funds',
-      'Economic effects of external shocks, including COVID-19',
-      'Policy and background papers for high-level panels, summits and forums',
+      'Economic and sector diagnostics',
+      'Long-term development strategies and economic outlooks',
+      'Macroeconomic and debt sustainability analysis',
+      'Comparative institutional analysis and benchmarking',
+      'Portfolio analysis and performance assessments',
+      'Survey design, data analysis and evidence synthesis',
+      'Infrastructure investment and financing studies',
+      'Policy research and analytical support for high-level decision-making',
     ],
+    items: research, more: '/experience/?line=Research%20and%20Analysis',
   },
 ];
+const STAGES = [
+  ['Understand', 'Institutional context, client needs and assignment objectives'],
+  ['Design', 'Tailored methodology and multidisciplinary team'],
+  ['Analyze', 'Evidence collection, consultation and triangulation'],
+  ['Validate', 'Quality assurance, peer review and factual validation'],
+  ['Deliver', 'Credible findings, actionable recommendations and learning'],
+];
 ---
-<Base title="Services" description="Evaluation, advisory and analytical services for multilateral development banks, UN agencies and development organizations.">
-  <PageHero title="Services" lede="Centennial Advisory provides high-quality advisory, analytical and evaluation services." />
-  <section class="band stone" id="expertise">
-    <div class="wrap">
-      <div class="split">
-        <h2>Institutional and Sector Expertise</h2>
-        <div>
-          <p>Centennial's experts bring first-hand understanding of MDB governance, operations, strategy and development finance, gained in senior roles at the World Bank, the International Monetary Fund, the African Development Bank and the Asian Development Bank. Its work spans the full range of development sectors.</p>
-          <ul class="tags">{SECTORS.map((x) => <li>{all.some((a) => (a.data.sectors as string[]).includes(x)) ? <a href={`/experience/?sector=${encodeURIComponent(x)}`}>{x}</a> : x}</li>)}</ul>
-        </div>
-      </div>
-    </div>
-  </section>
+<Base title="Our Expertise" description="Independent evaluation and institutional assessments, strategy and governance advice, development finance, and economic research for international development institutions.">
+  <PageHero title="Our Expertise" lede="Centennial Advisory supports international development institutions through four complementary practice areas. Our work combines independent evaluation, strategic and institutional advisory services, development finance expertise, and economic and policy analysis.">
+    <p class="lede2">We tailor our approach to the specific needs of each client, bringing together multidisciplinary expertise and internationally recognized methodologies to address complex development and institutional challenges.</p>
+  </PageHero>
   {S.map((s) => (
     <section class={`band ${s.band}`} id={s.id}>
       <div class="wrap">
@@ -115,13 +121,18 @@ const S: { id: string; t: string; band: string; intro: string[]; listHead: strin
             {s.intro.map((p) => <p>{p}</p>)}
             <h3>{s.listHead}</h3>
             <ul class="checks">{s.list.map((l) => <li>{l}</li>)}</ul>
-            {s.ids ? (<>
-              <h3>Selected assignments</h3>
-              <ul class="rows">{pick(s.ids).map((a) => <AssignmentRow a={a} />)}</ul>
-            </>) : by(s.t).length > 0 && (<>
-              <h3>Selected assignments</h3>
-              <ul class="rows limit">{by(s.t).map((a) => <AssignmentRow a={a} />)}</ul>
-              <a class="more all-link" href={`/experience/?line=${encodeURIComponent(s.t)}`}>All {s.t.toLowerCase()} assignments</a>
+            {s.id === 'evaluation' && (
+              <div class="subsection">
+                <h3>Multilateral Institutional Assessments</h3>
+                <p>Centennial has extensive experience assessing the governance, strategic positioning, organizational performance and development effectiveness of multilateral institutions. Its work under MOPAN encompasses multilateral development banks, United Nations agencies and global funds, providing a broad cross-institutional perspective on the evolving multilateral development system.</p>
+                <ul class="rows">{pick(MOPAN).map((a) => <AssignmentRow a={a} />)}</ul>
+                <a class="more all-link" href="/experience/?partner=oecd-mopan">All MOPAN assignments</a>
+              </div>
+            )}
+            {s.items.length > 0 && (<>
+              <h3>{s.id === 'evaluation' ? 'Selected evaluations' : 'Selected assignments'}</h3>
+              <ul class="rows">{s.items.map((a) => <AssignmentRow a={a} />)}</ul>
+              {s.more && <a class="more all-link" href={s.more}>All assignments</a>}
             </>)}
           </div>
         </div>
@@ -134,5 +145,31 @@ const S: { id: string; t: string; band: string; intro: string[]; listHead: strin
       </div>
     </section>
   ))}
+  <section class="band" id="sectors">
+    <div class="wrap">
+      <div class="split">
+        <h2>Sectoral and Thematic Expertise</h2>
+        <div>
+          <ul class="tags">{SECTORS.map((x) => <li>{all.some((a) => (a.data.sectors as string[]).includes(x)) ? <a href={`/experience/?sector=${encodeURIComponent(x)}`}>{x}</a> : x}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band stone" id="approach">
+    <div class="wrap">
+      <div class="split">
+        <h2>Our Approach</h2>
+        <div>
+          <p>Our approach is tailored to the nature, complexity and institutional context of each assignment. We combine a thorough understanding of client requirements with rigorous analysis, stakeholder engagement and systematic quality assurance.</p>
+          <p>Each engagement is supported by a multidisciplinary team, senior-level oversight and structured engagement management. We emphasize evidence triangulation, constructive dialogue and practical recommendations that respond to institutional realities while safeguarding the independence and integrity of our work.</p>
+        </div>
+      </div>
+      <ol class="stages">
+        {STAGES.map(([t, d], i) => (
+          <li><span class="sn">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
   <ContactBand />
 </Base>

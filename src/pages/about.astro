@@ -4,27 +4,65 @@ import PageHero from '../components/PageHero.astro';
 import ContactBand from '../components/ContactBand.astro';
 import WorldMap from '../components/WorldMap.astro';
 import { COUNTRIES, REGIONS } from '../data/countries';
-const strengths = [
-  ['Proven MDB experience', 'more than 25 years of work with the AfDB, AsDB, CAF, IDB, IFAD, IsDB, World Bank and GEF.'],
-  ['Methodological rigor', 'consistent use of OECD-DAC and ECG standards; peer-reviewed outputs under IDEV, GEF, GPE, and MOPAN.'],
-  ['Multidisciplinary expertise', 'evaluation, governance, institutional reform, performance management, and economic analysis, across agriculture and rural development, climate change and environment, energy, infrastructure, finance and private sector development, education, health, and governance and public sector management.'],
-  ['Economic research', 'long-term development outlooks, macroeconomic and debt sustainability analysis, and infrastructure finance studies for JICA, GIZ, the ICA, and the AfDB.'],
-  ['Regional insight', 'longstanding presence in Africa, with a good understanding of cultural diversity and sensitivity; multilingual expertise.'],
-  ['Quality assurance', 'senior oversight by former MDB executives ensures analytical accuracy, timeliness, and utility.'],
+import { INSTITUTIONS } from '../site';
+const values = [
+  ['Integrity and independence', 'We uphold the highest standards of professional ethics, objectivity and intellectual honesty.'],
+  ['Excellence and rigor', 'We are committed to analytical excellence, sound methodologies and high-quality deliverables.'],
+  ['Partnership and learning', 'We engage constructively with clients and stakeholders to promote institutional learning.'],
+  ['Contextual sensitivity', 'We recognize the importance of institutional, cultural and country-specific realities.'],
+  ['Results and impact', 'We seek to generate practical insights that contribute to sustainable development outcomes.'],
 ];
-const HOW = ['Methodological rigor', 'Quality assurance'];
-const values = ['Integrity and objectivity', 'Methodological rigor', 'Partnership and learning', 'Contextual sensitivity'];
+const distinguish = [
+  ['Institutional insight', 'Deep understanding of the governance, strategies, operations and financing of international development institutions.'],
+  ['Complementary expertise', 'A combination of experienced development practitioners, independent evaluators, economists and sector specialists.'],
+  ['Methodological rigor', 'Application of internationally recognized evaluation and analytical frameworks, supported by evidence triangulation and systematic quality assurance.'],
+  ['Cross-institutional perspective', 'Extensive experience across multilateral development banks, UN agencies, global funds and bilateral development organizations.'],
+  ['Global and regional knowledge', 'International expertise complemented by regional and national professionals with an understanding of local contexts.'],
+  ['Engagement management', 'Senior-level oversight, effective team coordination and a commitment to delivering high-quality outputs on time.'],
+];
 ---
-<Base title="About" description="Company profile, mission and values, geographic experience and organizational strengths of Centennial Advisory.">
-  <PageHero title="About Centennial Advisory" lede="Centennial Advisory provides high-quality advisory, analytical and evaluation services." />
+<Base title="About Us" description="Centennial Advisory is an international development advisory firm specializing in independent evaluation, institutional effectiveness, strategy, governance, development finance and economic analysis.">
+  <PageHero title="About Us" lede="Bringing institutional insight, analytical rigor and global expertise to complex development challenges." />
 
   <section class="band">
     <div class="wrap">
       <div class="split">
-        <h2>Company Profile</h2>
+        <h2>Who We Are</h2>
         <div>
-          <p>Centennial Advisory builds on the practice of the Centennial Group, established in 1999 as a globally recognized advisory firm specializing in strategy, policy, and institutional consultancy services. The Group offered comprehensive advice on a diverse range of development issues and had a proven record of supporting international financial institutions, multilateral development banks (MDBs), and development agencies. Its work spanned diagnostics, policy formulation, strategy development, institutional reform, and program evaluation.</p>
-          <p>Centennial's clients include leading global and regional institutions: the African Development Bank (AfDB), Asian Development Bank (AsDB), Development Bank of Latin America (CAF), Global Environment Facility (GEF), Global Partnership for Education (GPE), Inter-American Development Bank (IDB), International Fund for Agricultural Development (IFAD), Islamic Development Bank (IsDB), Japan International Cooperation Agency (JICA), Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ), the Organisation for Economic Co-operation and Development (OECD) through MOPAN, the World Bank Group (WBG), and UN agencies including UNDP and FAO. Through MOPAN, Centennial has also assessed multilateral development banks, UN agencies and global funds, including the World Bank, IFC, EBRD, AsDB, UNEP, UNCDF and UNOPS.</p>
+          <p class="intro">Centennial Advisory is an international development advisory firm specializing in independent evaluation, institutional effectiveness, strategy, governance, development finance and economic analysis.</p>
+          <p>Building on the legacy of the Centennial Group, established in 1999, Centennial brings more than 25 years of experience supporting multilateral development banks, United Nations agencies, global funds, bilateral development partners and governments.</p>
+          <p>Our distinctive strength lies in combining the institutional knowledge and operational experience of development practitioners with the analytical rigor of independent evaluators, economists and sector specialists.</p>
+          <p>Drawing on a global network of experts, Centennial assembles multidisciplinary teams tailored to the specific needs of each engagement. Our work helps development institutions make informed strategic decisions, strengthen organizational performance and accountability, and achieve greater development impact.</p>
+        </div>
+      </div>
+      <div class="label center" style="margin-top:64px">Selected Clients</div>
+      <ul class="logos">{INSTITUTIONS.map((i) => <li><img src={`/images/institutions/${i.logo}.png`} alt={i.name} title={i.name} style={`--h:${i.h}px`} loading="lazy" /></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band stone">
+    <div class="wrap">
+      <div class="split">
+        <h2>Our Mission</h2>
+        <p class="intro">To help development institutions strengthen their effectiveness, accountability and development impact through independent evaluation, strategic advice and rigorous analysis.</p>
+      </div>
+      <div class="split">
+        <h2>Our Values</h2>
+        <ul class="ruled strengths">{values.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="split">
+        <h2>Our People and Operating Model</h2>
+        <div>
+          <p>Centennial operates through a core leadership and management team supported by a global network of more than 100 experts.</p>
+          <p>Our teams bring together former senior executives of development institutions, experienced independent evaluators, economists, governance and finance specialists, sector experts, and regional and national professionals.</p>
+          <p>For each engagement, we assemble a team that combines the appropriate institutional, methodological, sectoral and geographic expertise. Our experts are supported by research professionals and analytical staff with expertise in data analysis, literature reviews, stakeholder consultations and field research.</p>
+          <p>This operating model enables Centennial to undertake complex assignments while maintaining consistent quality, responsiveness, senior-level oversight and value for money.</p>
+          <a class="more" href="/people/">Meet Our People</a>
         </div>
       </div>
     </div>
@@ -33,53 +71,36 @@ const values = ['Integrity and objectivity', 'Methodological rigor', 'Partnershi
   <section class="band stone">
     <div class="wrap">
       <div class="split">
-        <h2>Mission and Values</h2>
+        <h2>Global Reach, Local Understanding</h2>
         <div>
-          <p>Centennial aims to strengthen development impact effectiveness by enhancing institutional performance, accountability, and learning across global and regional development organizations. Its mission is to increase development impact through advisory services and independent, evidence-based evaluation that inform strategic decision-making.</p>
-          <p>Guided by its core values, Centennial grounds its work in a nuanced understanding of institutional dynamics and local realities, particularly within Africa's diverse development environments.</p>
-          <div class="grid-2" style="margin-top:26px">{values.map((v) => <div class="card"><h3 style="font-size:20px;margin:0">{v}</h3></div>)}</div>
-        </div>
-      </div>
-      <div class="split">
-        <h2>Leadership and Experts</h2>
-        <div>
-          <p>Centennial's team is composed of seasoned experts, many of whom previously held prominent roles such as Vice Presidents or Directors at institutions like the World Bank, the International Monetary Fund, the African Development Bank and the Asian Development Bank. With extensive experience in leading both small and large teams, they have executed diverse evaluations and projects with a strong commitment to quality and timeliness.</p>
-          <p>Centennial operates through a core leadership team supported by an extensive network of senior and regional experts. This model ensures both agility and depth, drawing on the talents of more than 100 senior experts to deploy multi-disciplinary teams while maintaining consistent quality and client engagement. Supported by national consultants, research professionals, and analytical staff, Centennial's experts carry out document research and review, data compilation, fieldwork, and specialized analyses.</p>
-          <a class="more" href="/people/">Leadership and senior experts</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="split">
-        <h2>Geographic Experience</h2>
-        <div>
-          <p>Centennial has extensive experience across Africa, with major assignments for the AfDB and IDEV covering North, West, and Southern Africa, including multi-country missions in Côte d'Ivoire, Tunisia, Morocco, Kenya, South Africa, and other Regional Member Countries. The firm's experts have longstanding professional experience in both Anglophone and Francophone contexts, supported by a network of regional consultants. This combination ensures effective fieldwork, stakeholder engagement, and culturally grounded analysis across diverse African operating environments.</p>
-          <p>Beyond Africa, Centennial teams have carried out country missions, case studies and long-term development studies across Asia, Central Asia, the Middle East, Latin America and the Caribbean, including Asia 2050, Central Asia 2050, Kazakhstan 2050, India 2040, Latin America 2040 and Mexico 2042, debt sustainability analysis in more than 20 economies, and country visits to Belize, The Bahamas, Barbados, Guyana and Saint Vincent and the Grenadines for the MOPAN assessment of the Caribbean Development Bank.</p>
+          <p>Centennial's experience spans Africa, Asia and the Pacific, Europe and Central Asia, the Middle East, and Latin America and the Caribbean.</p>
+          <p>Our longstanding engagement with development institutions has given us a deep understanding of diverse institutional and country contexts. We combine international expertise with regional and national knowledge, supported by multilingual professionals who understand local development challenges and operating environments.</p>
+          <p>Our assignments have included institutional assessments, country and regional evaluations, economic diagnostics, long-term development strategies and field-based research across {COUNTRIES.length} countries.</p>
         </div>
       </div>
       <div class="countries" id="countries">
         <WorldMap />
         <div class="country-list">
           <p class="count-line"><b>{COUNTRIES.length} countries</b></p>
-          {REGIONS.map((r) => (
-            <div class="region">
-              <h3>{r}</h3>
-              <p>{COUNTRIES.filter((c) => c.region === r).map((c) => c.name).join(' · ')}</p>
-            </div>
-          ))}
+          {REGIONS.map((r) => {
+            const cs = COUNTRIES.filter((c) => c.region === r);
+            return (
+              <details class="region">
+                <summary><span>{r}</span><span class="n">{cs.length}</span></summary>
+                <p>{cs.map((c) => c.name).join(' · ')}</p>
+              </details>
+            );
+          })}
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band stone">
+  <section class="band">
     <div class="wrap">
       <div class="split">
-        <h2>Organizational Strengths</h2>
-        <ul class="ruled">{[...strengths.filter(([a]) => !HOW.includes(a)), ...strengths.filter(([a]) => HOW.includes(a))].map(([a, b]) => <li><b>{a}</b>: {b}</li>)}</ul>
+        <h2>What Distinguishes Us</h2>
+        <ul class="ruled strengths">{distinguish.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
       </div>
     </div>
   </section>

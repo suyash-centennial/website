@@ -1,0 +1,35 @@
+---
+// The most recent publications, with cover, short description and links.
+import { getCollection } from 'astro:content';
+import { PUBLICATIONS } from '../data/publications';
+import Cover from './Cover.astro';
+import { reportFor } from '../lib';
+interface Props { count?: number; desc?: boolean }
+const { count = 4, desc = false } = Astro.props;
+const all = await getCollection('assignments');
+const latest = [...PUBLICATIONS].sort((a, b) => b.year - a.year).slice(0, count);
+const blurb = (id?: string) => {
+  const a = all.find((x) => x.id === id);
+  const line = (a?.body ?? '').split('\n').find((l) => l.trim() && !l.startsWith('#'))?.trim() ?? '';
+  return line.length > 200 ? line.slice(0, line.lastIndexOf(' ', 190)) + '…' : line;
+};
+---
+<ul class="latest">
+  {latest.map((p) => {
+    const href = reportFor(p.assignment) ?? p.url;
+    return (
+      <li>
+        <a class="lp-cover" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><Cover id={p.assignment} title={p.title} publisher={p.publisher} year={p.year} /></a>
+        <div class="lp-body">
+          <div class="pmeta">{p.publisher} · {p.year}</div>
+          <h3><a href={href} target="_blank" rel="noopener">{p.title}</a></h3>
+          {desc && blurb(p.assignment) && <p>{blurb(p.assignment)}</p>}
+          <div class="lp-links">
+            <a class="more small" href={href} target="_blank" rel="noopener">{reportFor(p.assignment) ? 'Read the report' : 'Official publication'}</a>
+            {p.assignment && <a class="more small" href={`/experience/${p.assignment}/`}>View assignment</a>}
+          </div>
+        </div>
+      </li>
+    );
+  })}
+</ul>

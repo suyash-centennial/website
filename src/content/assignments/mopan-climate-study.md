@@ -11,7 +11,7 @@ sectors: ["Climate change and environment"]
 
 ## The assignment
 
-An analytical study in MOPAN's Lessons in Multilateral Effectiveness series examining how multilateral organisations, including MDBs, UN organisations, the IMF, the Green Climate Fund and the Global Environment Facility, have responded to climate change. The study was prepared to inform preparations for the 26th UN Climate Change Conference of the Parties (COP26) and to support stakeholders in engaging with multilateral organisations at the conference.
+An analytical study in MOPAN's Lessons in Multilateral Effectiveness series examining how multilateral organizations, including MDBs, UN organizations, the IMF, the Green Climate Fund and the Global Environment Facility, have responded to climate change. The study was prepared to inform preparations for the 26th UN Climate Change Conference of the Parties (COP26) and to support stakeholders in engaging with multilateral organizations at the conference.
 
 ## Services provided
 

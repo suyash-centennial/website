@@ -14,8 +14,10 @@ const sectors = SECTORS.filter((s) => inSector(s));
 const partners = PARTNER_ROW.map((s) => PARTNERS.find((p) => p.slug === s)!).filter((p) => workFor(p, items).length > 0);
 const partnersOf = (id: string) => partners.filter((p) => workFor(p, items).some((a) => a.id === id)).map((p) => p.slug).join('|');
 ---
-<Base title="Experience" description="Evaluations, institutional assessments, advisory and analytical assignments for multilateral development banks, UN agencies and global funds.">
-  <PageHero title="Experience" lede="More than 25 years of evaluation, policy advisory and economic work with the AfDB, AsDB, CAF, IDB, IFAD, IsDB, JICA, World Bank and GEF, and MOPAN assessments of multilateral organisations since 2020." />
+<Base title="Our Work" description="Independent evaluations, institutional assessments, strategic advisory services, development finance and economic research for multilateral development banks, United Nations agencies, global funds, bilateral development partners and governments.">
+  <PageHero title="Our Work" lede="Centennial brings more than 25 years of experience supporting international development institutions across a wide range of strategic, institutional, operational and sectoral challenges.">
+    <p class="lede2">Our portfolio encompasses independent evaluations, institutional assessments, strategic advisory services, development finance and economic research, undertaken for multilateral development banks, United Nations agencies, global funds, bilateral development partners and governments. Explore our selected assignments by institution, practice area or sector.</p>
+  </PageHero>
   <section class="pbar" aria-label="Partner institutions">
     <div class="wrap">
       <div class="pbar-row" role="group" aria-label="Filter by partner institution">
