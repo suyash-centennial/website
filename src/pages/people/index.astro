@@ -5,6 +5,8 @@ import PersonCard from '../../components/PersonCard.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { sortedPeople } from '../../lib';
 import { EXPERTS } from '../../data/experts';
+import { EXPERT_DETAILS } from '../../data/expert-details';
+const slug = (n: string) => 'x-' + n.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const experts = [...EXPERTS].sort((a, b) => a.sort.localeCompare(b.sort));
 const people = await sortedPeople();
 ---
@@ -23,9 +25,34 @@ const people = await sortedPeople();
     <div class="wrap">
       <div class="label" id="experts">Senior experts</div>
       <ul class="experts">
-        {experts.map((e) => <li><h3>{e.name}</h3><p>{e.bio}</p></li>)}
+        {experts.map((e) => {
+          const d = EXPERT_DETAILS[e.name];
+          const id = slug(e.name);
+          return d ? (
+            <li class="x">
+              <h3><button type="button" class="x-name" aria-expanded="false" aria-controls={id}>{e.name}<span class="x-ic" aria-hidden="true"></span></button></h3>
+              <p>{e.bio}</p>
+              <div class="x-more" id={id} hidden>
+                {d.more.map((m) => <p>{m}</p>)}
+                {d.edu && <p class="x-edu"><span>Education</span>{d.edu}</p>}
+              </div>
+            </li>
+          ) : <li><h3>{e.name}</h3><p>{e.bio}</p></li>;
+        })}
       </ul>
     </div>
   </section>
   <ContactBand />
 </Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.x-name').forEach((b) => {
+    b.addEventListener('click', () => {
+      const panel = document.getElementById(b.getAttribute('aria-controls')!);
+      if (!panel) return;
+      const open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
+      b.closest('li')?.classList.toggle('open', !open);
+    });
+  });
+</script>
