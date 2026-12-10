@@ -3,7 +3,7 @@ title: "MOPAN Assessment of the Green Climate Fund (GCF)"
 client: "OECD / MOPAN"
 office: "Multilateral Organisation Performance Assessment Network"
 line: Evaluation
-ongoing: true
+end: 2026
 team: []
 sectors: ["Climate change and environment"]
 ---

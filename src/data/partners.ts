@@ -28,6 +28,7 @@ export const PARTNERS: Partner[] = [
   { slug: 'caf', name: 'CAF, Development Bank of Latin America and the Caribbean', short: 'CAF', logo: 'caf', h: 36, clients: ['CAF'] },
   { slug: 'undp', name: 'United Nations Development Programme', short: 'UNDP', logo: 'undp', h: 52 },
   { slug: 'isdb', name: 'Islamic Development Bank Group', short: 'IsDB', clients: ['IsDB'] },
+  { slug: 'ndb', name: 'New Development Bank', short: 'NDB', clients: ['NDB'] },
   { slug: 'ica', name: 'Infrastructure Consortium for Africa', short: 'ICA', clients: ['ICA'] },
   { slug: 'giz', name: 'Deutsche Gesellschaft für Internationale Zusammenarbeit', short: 'GIZ', clients: ['GIZ'] },
   { slug: 'ndf', name: 'National Development Fund, Saudi Arabia', short: 'NDF Saudi Arabia', tile: 'Saudi NDF', clients: ['NDF Saudi Arabia'] },
