@@ -34,7 +34,13 @@ const people = await sortedPeople();
               <p>{e.bio}</p>
               <div class="x-more" id={id} hidden>
                 {d.more.map((m) => <p>{m}</p>)}
-                {d.edu && <p class="x-edu"><span>Education</span>{d.edu}</p>}
+                {d.selected && (<div class="x-sel"><span class="x-lab">Selected experience</span><ul>{d.selected.map((x) => <li>{x}</li>)}</ul></div>)}
+                {(d.edu || d.languages) && (
+                  <div class="x-facts">
+                    {d.edu && <p class="x-edu"><span class="x-lab">Education</span>{d.edu}</p>}
+                    {d.languages && <p class="x-edu"><span class="x-lab">Languages</span>{d.languages}</p>}
+                  </div>
+                )}
               </div>
             </li>
           ) : <li><h3>{e.name}</h3><p>{e.bio}</p></li>;
