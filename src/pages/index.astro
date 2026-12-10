@@ -1,23 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import AssignmentCard from '../components/AssignmentCard.astro';
 import ContactBand from '../components/ContactBand.astro';
-import LatestPubs from '../components/LatestPubs.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
 import { COUNTRIES } from '../data/countries';
 import { INSTITUTIONS } from '../site';
 import { PARTNERS, PARTNER_ROW, workFor } from '../data/partners';
 import { PRACTICES } from '../data/practice';
 import { publishedAssignments } from '../lib';
 const all = await publishedAssignments();
-const FEATURED = [
-  ['mopan-cdb', 'Institutional effectiveness'],
-  ['gef-partnership-assessment', 'Environmental governance and strategy'],
-  ['psd-strategy-evaluation', 'Private sector development'],
-  ['ten-year-strategy-mtr', 'Strategic advisory'],
-  ['isdb-capital-increase', 'Development finance'],
-  ['mopan-uncdf', 'UN system and development finance'],
-];
-const featured = FEATURED.map(([id, area]) => ({ a: all.find((x) => x.id === id)!, area })).filter((f) => f.a);
+const FEATURED = ['mopan-cdb', 'north-africa-risp', 'ifad-efficiency-cle', 'world-in-2050'];
 const pageFor = (logo: string) => PARTNERS.find((p) => p.logo === logo && PARTNER_ROW.includes(p.slug) && workFor(p, all).length > 0);
 const STRENGTHS = [
   ['Deep institutional knowledge', 'First-hand understanding of the governance, financing and operations of development institutions.'],
@@ -90,17 +81,7 @@ const STRENGTHS = [
         <div><h2>Featured assignments</h2></div>
         <a class="more" href="/experience/">All assignments</a>
       </div>
-      <div class="grid-3">{featured.map((f) => <AssignmentCard a={f.a} kicker={f.area} cover />)}</div>
-    </div>
-  </section>
-
-  <section class="band stone">
-    <div class="wrap">
-      <div class="section-head">
-        <div><h2>Latest publications and insights</h2></div>
-        <a class="more" href="/publications/">All publications</a>
-      </div>
-      <LatestPubs />
+      <FeaturedWork ids={FEATURED} />
     </div>
   </section>
 

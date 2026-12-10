@@ -1,0 +1,36 @@
+---
+// Featured assignments, laid out like the publications list: cover, client and years, title, short description and links.
+import { getCollection } from 'astro:content';
+import Cover from './Cover.astro';
+import { reportFor } from '../lib';
+interface Props { ids: string[] }
+const { ids } = Astro.props;
+const all = await getCollection('assignments');
+const items = ids.map((id) => all.find((a) => a.id === id)).filter((a): a is NonNullable<typeof a> => Boolean(a));
+const blurb = (body?: string) => {
+  const line = (body ?? '').split('\n').find((l) => l.trim() && !l.startsWith('#') && !l.startsWith('-'))?.trim() ?? '';
+  return line.length > 200 ? line.slice(0, line.lastIndexOf(' ', 190)) + '…' : line;
+};
+const years = (d: { start?: number; end?: number; ongoing: boolean }) =>
+  d.ongoing ? (d.start ? `${d.start}–present` : 'Ongoing') : d.start && d.end && d.start !== d.end ? `${d.start}–${d.end}` : String(d.end ?? d.start ?? '');
+---
+<ul class="latest">
+  {items.map((a) => {
+    const page = `/experience/${a.id}/`;
+    const pdf = reportFor(a.id);
+    return (
+      <li>
+        <a class="lp-cover" href={page} tabindex="-1" aria-hidden="true"><Cover id={a.id} title={a.data.title} publisher={a.data.client} year={a.data.end ?? a.data.start} /></a>
+        <div class="lp-body">
+          <div class="pmeta">{a.data.client}{years(a.data) && ` · ${years(a.data)}`}</div>
+          <h3><a href={page}>{a.data.title}</a></h3>
+          {blurb(a.body) && <p>{blurb(a.body)}</p>}
+          <div class="lp-links">
+            <a class="more small" href={page}>View assignment</a>
+            {pdf && <a class="more small" href={pdf} target="_blank" rel="noopener">Read the report</a>}
+          </div>
+        </div>
+      </li>
+    );
+  })}
+</ul>

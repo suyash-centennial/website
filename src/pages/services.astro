@@ -9,9 +9,9 @@ const all = await publishedAssignments();
 const pick = (ids: string[]) => ids.map((id) => all.find((a) => a.id === id)).filter(Boolean) as typeof all;
 const FINANCE = ['isdb-capital-increase', 'itfc-callable-capital', 'ifad-cofinancing-strategy', 'gci-adf-commitments', 'ndf-infrastructure-fund'];
 const MOPAN = ['mopan-cdb', 'mopan-uncdf', 'mopan-asdb', 'mopan-ebrd', 'mopan-ifad', 'mopan-world-bank'];
-const evals = all.filter((a) => a.data.line === 'Evaluation' && a.data.client !== 'OECD / MOPAN').slice(0, 6);
-const strategy = all.filter((a) => a.data.line === 'Advisory' && !FINANCE.includes(a.id)).slice(0, 6);
-const research = all.filter((a) => a.data.line === 'Research and Analysis').slice(0, 6);
+const evals = all.filter((a) => a.data.line === 'Evaluation' && a.data.client !== 'OECD / MOPAN').slice(0, 3);
+const strategy = all.filter((a) => a.data.line === 'Advisory' && !FINANCE.includes(a.id)).slice(0, 3);
+const research = all.filter((a) => a.data.line === 'Research and Analysis').slice(0, 3);
 const SECTORS = [
   'Agriculture and rural development',
   'Climate change and environment',
@@ -78,7 +78,7 @@ const S = [
       'Financial policy, risk management and resource allocation',
       'Design of national, regional and thematic financing mechanisms',
     ],
-    items: pick(FINANCE),
+    items: pick(FINANCE).slice(0, 3),
   },
   {
     id: 'research', t: 'Economic Research, Policy and Analytics', band: 'stone',
@@ -125,7 +125,7 @@ const STAGES = [
               <div class="subsection">
                 <h3>Multilateral Institutional Assessments</h3>
                 <p>Centennial has extensive experience assessing the governance, strategic positioning, organizational performance and development effectiveness of multilateral institutions. Its work under MOPAN encompasses multilateral development banks, United Nations agencies and global funds, providing a broad cross-institutional perspective on the evolving multilateral development system.</p>
-                <ul class="rows">{pick(MOPAN).map((a) => <AssignmentRow a={a} />)}</ul>
+                <ul class="rows">{pick(MOPAN).slice(0, 3).map((a) => <AssignmentRow a={a} />)}</ul>
                 <a class="more all-link" href="/experience/?partner=oecd-mopan">All MOPAN assignments</a>
               </div>
             )}
