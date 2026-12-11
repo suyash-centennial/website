@@ -2,14 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import WorkCard from '../../components/WorkCard.astro';
-import Icon from '../../components/Icon.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { publishedAssignments } from '../../lib';
 import { PARTNERS, PARTNER_ROW, workFor } from '../../data/partners';
 const items = await publishedAssignments();
 const count = (k: string, v: string) => items.filter((a) => (a.data as any)[k] === v).length;
 const lines = ['Evaluation', 'Advisory', 'Research and Analysis'].filter((l) => count('line', l));
-const LINE_IC: Record<string, string> = { Evaluation: 'evaluation', Advisory: 'strategy', 'Research and Analysis': 'research' };
 const SECTORS = ['Agriculture and rural development', 'Climate change and environment', 'Energy', 'Transport, water and ICT infrastructure', 'Finance and private sector development', 'Education', 'Health', 'Governance and public sector management'];
 const inSector = (s: string) => items.filter((a) => (a.data.sectors as string[]).includes(s)).length;
 const sectors = SECTORS.filter((s) => inSector(s));
@@ -42,7 +40,7 @@ const partnersOf = (id: string) => partners.filter((p) => workFor(p, items).some
         </label>
         <div class="seg" role="group" aria-label="Filter by service">
           <button type="button" data-filter="line" data-value="" aria-pressed="true">All services</button>
-          {lines.map((l) => <button type="button" data-filter="line" data-value={l} aria-pressed="false"><Icon name={LINE_IC[l]} />{l} <span class="n">{count('line', l)}</span></button>)}
+          {lines.map((l) => <button type="button" data-filter="line" data-value={l} aria-pressed="false">{l}</button>)}
         </div>
         <label class="wsector">
           <span class="sr">Filter by sector</span>
