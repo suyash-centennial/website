@@ -3,7 +3,8 @@ import '@fontsource/source-serif-4/600.css';
 import '@fontsource/source-sans-3/400.css';
 import '@fontsource/source-sans-3/600.css';
 import '../styles/global.css';
-import '../styles/themes.css';
+import '../styles/palette.css';
+import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../site';
@@ -20,11 +21,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script is:inline>
       (function () {
         try {
-          var q = new URLSearchParams(location.search).get('theme');
-          if (q === 'current') localStorage.removeItem('ca-theme'); else if (q) localStorage.setItem('ca-theme', q);
-          var t = q && q !== 'current' ? q : localStorage.getItem('ca-theme');
-          if (t) { document.documentElement.dataset.theme = t; document.documentElement.dataset.preview = '1'; }
-          if (q === 'current') document.documentElement.dataset.preview = '1';
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+          var h = document.documentElement; h.classList.add('anim');
+          setTimeout(function () { if (!h.classList.contains('anim-ready')) h.classList.remove('anim'); }, 2500);
         } catch (e) {}
       })();
     </script>
@@ -48,25 +47,44 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Header />
     <main id="main"><slot /></main>
     <Footer />
-    <script is:inline>
-      (function () {
-        var h = document.documentElement;
-        if (!h.dataset.preview) return;
-        var opts = [['current', 'Current', '#12416E'], ['bright', 'A · Bright', '#10A39D'], ['gradient', 'B · Navy to teal', '#0C7C7D'], ['saffron', 'C · Saffron accent', '#E9A23B'], ['vivid', 'D · Bright + saffron', '#0866C2']];
-        var bar = document.createElement('div'); bar.className = 'theme-pick'; bar.innerHTML = '<span>Colour scheme</span>';
-        opts.forEach(function (o) {
-          var b = document.createElement('button'); b.type = 'button';
-          b.innerHTML = '<i style="background:' + o[2] + '"></i>' + o[1];
-          b.setAttribute('aria-pressed', String((h.dataset.theme || 'current') === o[0]));
-          b.onclick = function () {
-            try { if (o[0] === 'current') localStorage.removeItem('ca-theme'); else localStorage.setItem('ca-theme', o[0]); } catch (e) {}
-            if (o[0] === 'current') delete h.dataset.theme; else h.dataset.theme = o[0];
-            bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-          };
-          bar.appendChild(b);
+    <script>
+      const h = document.documentElement;
+      if (h.classList.contains('anim')) {
+        const GROUPS = '.practices, .latest, .ccards, .sectors, .stages, .xgrid, .people, .strengths, .grid-3, .grid-4, .ptabs, .stats, .logos, .rows, .pubs';
+        const SINGLES = '.hero .wrap > h1, .hero .wrap > .lede, .hero .wrap > .lede2, .page-hero .wrap > *, .section-head, .split > *, .pp-top > *, .people-intro, .cta .wrap > *, .outlook, .xd-bar, .label.center';
+        const els: HTMLElement[] = [];
+        document.querySelectorAll<HTMLElement>(SINGLES).forEach((el) => { el.dataset.rv = ''; els.push(el); });
+        document.querySelectorAll<HTMLElement>(GROUPS).forEach((g) => {
+          [...g.children].forEach((c, i) => {
+            const el = c as HTMLElement;
+            if (el.dataset.rv !== undefined) return;
+            el.dataset.rv = ''; el.style.setProperty('--rv', String(Math.min(i % 8, 6))); els.push(el);
+          });
         });
-        document.body.appendChild(bar);
-      })();
+        const done = (el: HTMLElement) => setTimeout(() => { el.removeAttribute('data-rv'); el.classList.remove('rv-on'); el.style.removeProperty('--rv'); }, 1400);
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target as HTMLElement;
+            el.classList.add('rv-on'); io.unobserve(el); done(el);
+          });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+        els.forEach((el) => io.observe(el));
+        h.classList.add('anim-ready');
+        // Count up the hero figures
+        document.querySelectorAll<HTMLElement>('.stats b').forEach((b) => {
+          const m = (b.textContent ?? '').match(/^(\d+)(.*)$/);
+          if (!m) return;
+          const end = +m[1], suffix = m[2];
+          const t0 = performance.now(), dur = 1300;
+          const tick = (t: number) => {
+            const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+            b.textContent = Math.round(end * e) + suffix;
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          b.textContent = '0' + suffix; requestAnimationFrame(tick);
+        });
+      }
     </script>
   </body>
 </html>

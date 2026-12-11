@@ -1,0 +1,11 @@
+/* Colour scheme A (Bright brand): livelier logo blue and teal, cool tinted bands. Overrides the base tokens in global.css. */
+:root {
+  --navy: #0B5296; --navy-2: #0A4A88; --navy-3: #0A2F55;
+  --heading: #0D3F70; --blue: #0866C2;
+  --accent: #10A39D; --accent-ink: #0A7F7A;
+  --parchment: #FBFCFD; --stone: #E7F0F8; --line: #D3DEEA; --chip: #A9BDD2;
+  --steel: #B4D0EA; --mist: #E4EEF8;
+}
+.dark { background: linear-gradient(150deg, #0E66B5 0%, #0B5296 50%, #093F74 100%); }
+.ptab-ic, .sx-ic, .practices .p-ic { background: #DDF3F1; }
+.xc-tags span { background: #E3EEF8; }

@@ -41,7 +41,7 @@ const shapes = all.map((f: any) => ({ d: path(f) ?? '', on: covered(f) }));
         <rect x={s.lx} y={s.ly} width={s.w} height="40" rx="3" class="lbl" />
         <text x={s.lx + 11} y={s.ly + 17} class="lname">{s.name}</text>
         <text x={s.lx + 11} y={s.ly + 32} class="lby">{s.by}</text>
-        <circle cx={s.x} cy={s.y} r="5.5" class="pin" />
+        <circle cx={s.x} cy={s.y} r="5.5" class="pulse" /><circle cx={s.x} cy={s.y} r="5.5" class="pin" />
       </a>
     ))}
   </svg>
