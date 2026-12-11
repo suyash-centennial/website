@@ -1,0 +1,23 @@
+---
+// Compact assignment card with its report cover (or title tile) beside the title.
+import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+import { years, hasPage } from '../lib';
+import { PUBLICATIONS } from '../data/publications';
+interface Props { a: CollectionEntry<'assignments'> }
+const { a } = Astro.props;
+const d = a.data;
+const pub = PUBLICATIONS.find((p) => p.assignment === a.id);
+const href = hasPage(a) ? `/experience/${a.id}/` : undefined;
+const Tag = href ? 'a' : 'div';
+---
+<li>
+  <Tag class="ccard" href={href}>
+    <span class="cc-cover"><Cover id={a.id} title={pub?.title ?? d.title} publisher={pub?.publisher ?? (d.client === 'AfDB' ? 'African Development Bank' : d.client)} year={pub?.year ?? (d.end ?? d.start ?? '')} size="sm" /></span>
+    <span class="cc-txt">
+      <span class="cc-meta">{[d.client, years(a)].filter(Boolean).join(' · ')}</span>
+      <span class="cc-title">{d.title}</span>
+      {href && <span class="cc-go">View assignment <span aria-hidden="true">→</span></span>}
+    </span>
+  </Tag>
+</li>

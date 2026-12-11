@@ -2,25 +2,28 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import OutlookMap from '../components/OutlookMap.astro';
-import AssignmentRow from '../components/AssignmentRow.astro';
+import CoverCard from '../components/CoverCard.astro';
+import Icon from '../components/Icon.astro';
 import ContactBand from '../components/ContactBand.astro';
-import { publishedAssignments } from '../lib';
+import { publishedAssignments, coverFor } from '../lib';
 const all = await publishedAssignments();
 const pick = (ids: string[]) => ids.map((id) => all.find((a) => a.id === id)).filter(Boolean) as typeof all;
+// Prefer assignments with a report cover, keeping recency order otherwise.
+const covered = (list: typeof all) => [...list.filter((a) => coverFor(a.id)), ...list.filter((a) => !coverFor(a.id))];
 const FINANCE = ['isdb-capital-increase', 'itfc-callable-capital', 'ifad-cofinancing-strategy', 'gci-adf-commitments', 'ndf-infrastructure-fund'];
 const MOPAN = ['mopan-cdb', 'mopan-uncdf', 'mopan-asdb', 'mopan-ebrd', 'mopan-ifad', 'mopan-world-bank'];
-const evals = all.filter((a) => a.data.line === 'Evaluation' && a.data.client !== 'OECD / MOPAN').slice(0, 3);
+const evals = covered(all.filter((a) => a.data.line === 'Evaluation' && a.data.client !== 'OECD / MOPAN')).slice(0, 3);
 const strategy = all.filter((a) => a.data.line === 'Advisory' && !FINANCE.includes(a.id)).slice(0, 3);
-const research = all.filter((a) => a.data.line === 'Research and Analysis').slice(0, 3);
-const SECTORS = [
-  'Agriculture and rural development',
-  'Climate change and environment',
-  'Energy',
-  'Transport, water and ICT infrastructure',
-  'Finance and private sector development',
-  'Education',
-  'Health',
-  'Governance and public sector management',
+const research = covered(all.filter((a) => a.data.line === 'Research and Analysis')).slice(0, 3);
+const SECTORS: [string, string][] = [
+  ['Agriculture and rural development', 'agriculture'],
+  ['Climate change and environment', 'climate'],
+  ['Energy', 'energy'],
+  ['Transport, water and ICT infrastructure', 'infrastructure'],
+  ['Finance and private sector development', 'private-sector'],
+  ['Education', 'education'],
+  ['Health', 'health'],
+  ['Governance and public sector management', 'governance'],
 ];
 const S = [
   {
@@ -100,6 +103,7 @@ const S = [
     items: research, more: '/experience/?line=Research%20and%20Analysis',
   },
 ];
+const STAGE_ICONS = ['understand', 'design', 'analyze', 'validate', 'deliver'];
 const STAGES = [
   ['Understand', 'Institutional context, client needs and assignment objectives'],
   ['Design', 'Tailored methodology and multidisciplinary team'],
@@ -112,50 +116,74 @@ const STAGES = [
   <PageHero title="Our Expertise" lede="Centennial Advisory supports international development institutions through four complementary practice areas. Our work combines independent evaluation, strategic and institutional advisory services, development finance expertise, and economic and policy analysis.">
     <p class="lede2">We tailor our approach to the specific needs of each client, bringing together multidisciplinary expertise and internationally recognized methodologies to address complex development and institutional challenges.</p>
   </PageHero>
-  {S.map((s) => (
-    <section class={`band ${s.band}`} id={s.id}>
-      <div class="wrap">
-        <div class="split">
-          <h2>{s.t}</h2>
-          <div>
-            {s.intro.map((p) => <p>{p}</p>)}
-            <h3>{s.listHead}</h3>
-            <ul class="checks">{s.list.map((l) => <li>{l}</li>)}</ul>
-            {s.id === 'evaluation' && (
-              <div class="subsection">
-                <h3>Multilateral Institutional Assessments</h3>
-                <p>Centennial has extensive experience assessing the governance, strategic positioning, organizational performance and development effectiveness of multilateral institutions. Its work under MOPAN encompasses multilateral development banks, United Nations agencies and global funds, providing a broad cross-institutional perspective on the evolving multilateral development system.</p>
-                <ul class="rows">{pick(MOPAN).slice(0, 3).map((a) => <AssignmentRow a={a} />)}</ul>
-                <a class="more all-link" href="/experience/?partner=oecd-mopan">All MOPAN assignments</a>
-              </div>
-            )}
-            {s.items.length > 0 && (<>
-              <h3>{s.id === 'evaluation' ? 'Selected evaluations' : 'Selected assignments'}</h3>
-              <ul class="rows">{s.items.map((a) => <AssignmentRow a={a} />)}</ul>
-              {s.more && <a class="more all-link" href={s.more}>All assignments</a>}
-            </>)}
-          </div>
-        </div>
-        {s.id === 'research' && (
-          <div class="outlook-wrap">
-            <div class="label">Long-term development outlooks</div>
-            <OutlookMap />
-          </div>
-        )}
-      </div>
-    </section>
-  ))}
-  <section class="band" id="sectors">
+  <section class="band practice-tabs" aria-label="Practice areas">
     <div class="wrap">
-      <div class="split">
-        <h2>Sectoral and Thematic Expertise</h2>
-        <div>
-          <ul class="tags">{SECTORS.map((x) => <li>{all.some((a) => (a.data.sectors as string[]).includes(x)) ? <a href={`/experience/?sector=${encodeURIComponent(x)}`}>{x}</a> : x}</li>)}</ul>
-        </div>
+      <div class="ptabs" role="tablist" aria-label="Practice areas">
+        {S.map((s, i) => (
+          <a class="ptab" role="tab" href={`#${s.id}`} id={`tab-${s.id}`} aria-controls={s.id} aria-selected={i === 0 ? 'true' : 'false'}>
+            <span class="ptab-ic"><Icon name={s.id} /></span>
+            <span class="ptab-n">0{i + 1}</span>
+            <span class="ptab-t">{s.t}</span>
+          </a>
+        ))}
       </div>
+      {S.map((s, i) => (
+        <section class="ppanel" id={s.id} role="tabpanel" aria-labelledby={`tab-${s.id}`} data-i={i}>
+          <div class="pp-top">
+            <div class="pp-intro">
+              <span class="pp-ic"><Icon name={s.id} /></span>
+              <h2>{s.t}</h2>
+              {s.intro.map((p) => <p>{p}</p>)}
+            </div>
+            <div class="pp-svc">
+              <h3>{s.listHead}</h3>
+              <ul class="checks one">{s.list.map((l) => <li>{l}</li>)}</ul>
+            </div>
+          </div>
+          {s.id === 'evaluation' && (
+            <div class="pp-block">
+              <div class="pp-head">
+                <div>
+                  <h3>Multilateral Institutional Assessments</h3>
+                  <p>Centennial has extensive experience assessing the governance, strategic positioning, organizational performance and development effectiveness of multilateral institutions. Its work under MOPAN encompasses multilateral development banks, United Nations agencies and global funds, providing a broad cross-institutional perspective on the evolving multilateral development system.</p>
+                </div>
+                <a class="more" href="/experience/?partner=oecd-mopan">All MOPAN assignments</a>
+              </div>
+              <ul class="ccards">{pick(MOPAN).slice(0, 3).map((a) => <CoverCard a={a} />)}</ul>
+            </div>
+          )}
+          {s.items.length > 0 && (
+            <div class="pp-block">
+              <div class="pp-head">
+                <h3>{s.id === 'evaluation' ? 'Selected evaluations' : 'Selected assignments'}</h3>
+                {s.more && <a class="more" href={s.more}>All assignments</a>}
+              </div>
+              <ul class="ccards">{s.items.map((a) => <CoverCard a={a} />)}</ul>
+            </div>
+          )}
+          {s.id === 'research' && (
+            <div class="pp-block outlook-wrap">
+              <div class="pp-head"><h3>Long-term development outlooks</h3></div>
+              <OutlookMap />
+            </div>
+          )}
+        </section>
+      ))}
     </div>
   </section>
-  <section class="band stone" id="approach">
+  <section class="band stone" id="sectors">
+    <div class="wrap">
+      <div class="section-head"><h2>Sectoral and Thematic Expertise</h2></div>
+      <ul class="sectors">
+        {SECTORS.map(([x, ic]) => {
+          const has = all.some((a) => (a.data.sectors as string[]).includes(x));
+          const inner = <><span class="sx-ic"><Icon name={ic} /></span><span class="sx-t">{x}</span>{has && <span class="sx-go" aria-hidden="true">→</span>}</>;
+          return <li>{has ? <a href={`/experience/?sector=${encodeURIComponent(x)}`}>{inner}</a> : <div>{inner}</div>}</li>;
+        })}
+      </ul>
+    </div>
+  </section>
+  <section class="band" id="approach">
     <div class="wrap">
       <div class="split">
         <h2>Our Approach</h2>
@@ -166,10 +194,36 @@ const STAGES = [
       </div>
       <ol class="stages">
         {STAGES.map(([t, d], i) => (
-          <li><span class="sn">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+          <li><span class="sn"><Icon name={STAGE_ICONS[i]} /></span><span class="st-n">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
         ))}
       </ol>
     </div>
   </section>
   <ContactBand />
 </Base>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.ptab')];
+  const panels = [...document.querySelectorAll<HTMLElement>('.ppanel')];
+  if (tabs.length) {
+    document.querySelector('.practice-tabs')?.classList.add('js');
+    const select = (id: string, focus = false) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.getAttribute('aria-controls') === id)));
+      panels.forEach((p) => { p.hidden = p.id !== id; });
+      if (focus) tabs.find((t) => t.getAttribute('aria-controls') === id)?.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', (e) => { e.preventDefault(); const id = t.getAttribute('aria-controls')!; select(id); history.replaceState(null, '', `#${id}`); if (window.innerWidth <= 1000) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); });
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const n = tabs[(i + d + tabs.length) % tabs.length];
+        select(n.getAttribute('aria-controls')!, true);
+      });
+    });
+    const h = location.hash.slice(1);
+    const start = panels.some((p) => p.id === h) ? h : panels[0].id;
+    select(start);
+    if (h === start) document.querySelector('.practice-tabs')?.scrollIntoView();
+  }
+</script>

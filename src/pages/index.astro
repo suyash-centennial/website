@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ContactBand from '../components/ContactBand.astro';
 import FeaturedWork from '../components/FeaturedWork.astro';
+import Icon from '../components/Icon.astro';
 import { COUNTRIES } from '../data/countries';
 import { INSTITUTIONS } from '../site';
 import { PARTNERS, PARTNER_ROW, workFor } from '../data/partners';
@@ -52,6 +53,7 @@ const STRENGTHS = [
       <div class="grid-4 practices">
         {PRACTICES.map((p, i) => (
           <a class="card top practice" href={`/services/#${p.id}`}>
+            <span class="p-ic"><Icon name={p.id} /></span>
             <span class="pnum">0{i + 1}</span>
             <h3>{p.t}</h3>
             <p>{p.d}</p>
