@@ -50,15 +50,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script>
       const h = document.documentElement;
       if (h.classList.contains('anim')) {
-        const GROUPS = '.practices, .latest, .ccards, .sectors, .stages, .xgrid, .people, .strengths, .grid-3, .grid-4, .ptabs, .stats, .logos, .rows, .pubs';
-        const SINGLES = '.hero .wrap > h1, .hero .wrap > .lede, .hero .wrap > .lede2, .page-hero .wrap > *, .section-head, .split > *, .pp-top > *, .people-intro, .cta .wrap > *, .outlook, .xd-bar, .label.center';
+        const GROUPS = '.practices, .latest, .ccards, .sectors, .stages, .xgrid, .people, .grid-3, .grid-4';
+        const SINGLES = '.section-head, .pp-top > *, .outlook, .label.center';
         const els: HTMLElement[] = [];
         document.querySelectorAll<HTMLElement>(SINGLES).forEach((el) => { el.dataset.rv = ''; els.push(el); });
         document.querySelectorAll<HTMLElement>(GROUPS).forEach((g) => {
           [...g.children].forEach((c, i) => {
             const el = c as HTMLElement;
             if (el.dataset.rv !== undefined) return;
-            el.dataset.rv = ''; el.style.setProperty('--rv', String(Math.min(i % 8, 6))); els.push(el);
+            el.dataset.rv = ''; el.style.setProperty('--rv', String(Math.min(i % 4, 3))); els.push(el);
           });
         });
         const done = (el: HTMLElement) => setTimeout(() => { el.removeAttribute('data-rv'); el.classList.remove('rv-on'); el.style.removeProperty('--rv'); }, 1400);

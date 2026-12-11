@@ -1,11 +1,11 @@
-/* Colour scheme A (Bright brand): livelier logo blue and teal, cool tinted bands. Overrides the base tokens in global.css. */
+/* Colour scheme: a step brighter than the original navy, kept calm. Overrides the base tokens in global.css. */
 :root {
-  --navy: #0B5296; --navy-2: #0A4A88; --navy-3: #0A2F55;
-  --heading: #0D3F70; --blue: #0866C2;
-  --accent: #10A39D; --accent-ink: #0A7F7A;
-  --parchment: #FBFCFD; --stone: #E7F0F8; --line: #D3DEEA; --chip: #A9BDD2;
-  --steel: #B4D0EA; --mist: #E4EEF8;
+  --navy: #114A7E; --navy-2: #0F4373; --navy-3: #0C2F52;
+  --heading: #12406C; --blue: #0A5FA6;
+  --accent: #0F9C96; --accent-ink: #0A7A76;
+  --parchment: #FAFAF8; --stone: #EDF1F5; --line: #D8DFE6; --chip: #B0BFCD;
+  --steel: #AFC6DB; --mist: #E1E9F1;
 }
-.dark { background: linear-gradient(150deg, #0E66B5 0%, #0B5296 50%, #093F74 100%); }
-.ptab-ic, .sx-ic, .practices .p-ic { background: #DDF3F1; }
-.xc-tags span { background: #E3EEF8; }
+.dark { background: linear-gradient(155deg, #1A5A92 0%, #114A7E 50%, #0E3E6A 100%); }
+.ptab-ic, .sx-ic, .practices .p-ic { background: #DFF1F0; }
+.xc-tags span { background: #E8EEF4; }

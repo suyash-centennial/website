@@ -1,23 +1,12 @@
-/* Subtle motion: content eases up as it scrolls into view. Only active when JS runs and the visitor has not asked for reduced motion. */
-html.anim [data-rv] { opacity: 0; translate: 0 18px; transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--rv, 0) * 80ms); }
+/* Light motion: content fades up slightly as it scrolls into view. Off when JS is unavailable or reduced motion is requested. */
+html.anim [data-rv] { opacity: 0; translate: 0 10px; transition: opacity .55s ease, translate .55s ease; transition-delay: calc(var(--rv, 0) * 45ms); }
 html.anim [data-rv].rv-on { opacity: 1; translate: 0 0; }
 
-/* Hero: gentle drift of the background arcs */
-@keyframes ca-drift { from { rotate: 0deg; translate: 0 0; } to { rotate: -5deg; translate: -16px 8px; } }
-.dark .mark { animation: ca-drift 16s ease-in-out infinite alternate; }
-
-/* Tab panels and the profile panel content fade in when switched */
-@keyframes ca-fade-up { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
-.practice-tabs.js .ppanel:not([hidden]) { animation: ca-fade-up .45s ease both; }
-.xp.in .xp-content > * { animation: ca-fade-up .4s ease both; }
-.xp.in .xp-body { animation-delay: .06s; }
-
-/* Pins on the outlook map pulse softly */
-@keyframes ca-pulse { 0% { scale: 1; opacity: .5; } 100% { scale: 3.2; opacity: 0; } }
-.outlook .pulse { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: ca-pulse 2.6s ease-out infinite; }
-.outlook g:nth-of-type(2n) .pulse { animation-delay: .9s; } .outlook g:nth-of-type(3n) .pulse { animation-delay: 1.7s; }
+/* Tab panels fade in when switched */
+@keyframes ca-fade { from { opacity: 0; } to { opacity: 1; } }
+.practice-tabs.js .ppanel:not([hidden]) { animation: ca-fade .3s ease both; }
 
 @media (prefers-reduced-motion: reduce) {
   html.anim [data-rv] { opacity: 1; translate: none; transition: none; }
-  .dark .mark, .practice-tabs.js .ppanel:not([hidden]), .xp.in .xp-content > *, .outlook .pulse { animation: none; }
+  .practice-tabs.js .ppanel:not([hidden]) { animation: none; }
 }
