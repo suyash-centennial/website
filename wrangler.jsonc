@@ -14,8 +14,9 @@
     // /about and /about/ both work.
     "html_handling": "auto-trailing-slash"
   },
-  // Private storage for expert network CVs and details. Created automatically on first deploy.
-  "r2_buckets": [{ "binding": "SUBMISSIONS", "bucket_name": "centennial-expert-network" }],
+  // Private storage for expert network CVs and details. Enable R2 on the Cloudflare account and create
+  // a bucket named centennial-expert-network, then uncomment:
+  // "r2_buckets": [{ "binding": "SUBMISSIONS", "bucket_name": "centennial-expert-network" }],
   "vars": {
     "NOTIFY_TO": "contact@centennial-advisory.com",
     "NOTIFY_FROM": "website@centennial-advisory.com"
