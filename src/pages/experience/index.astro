@@ -24,7 +24,7 @@ const partnersOf = (id: string) => partners.filter((p) => workFor(p, items).some
         <button class="pb all" type="button" data-filter="partner" data-value="" aria-pressed="true">All work</button>
         {partners.map((p) => (
           <button class="pb" type="button" data-filter="partner" data-value={p.slug} aria-pressed="false" title={p.name}>
-            <img src={`/images/institutions/${p.logo}.png`} alt={p.name} style={`--h:${p.h}px`} />
+            {p.logo ? <img src={`/images/institutions/${p.logo}.png`} alt={p.name} style={`--h:${p.h}px`} /> : <span class="pb-txt">{p.short}</span>}
           </button>
         ))}
       </div>

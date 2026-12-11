@@ -20,7 +20,7 @@ export const PARTNERS: Partner[] = [
   { slug: 'ifad', name: 'International Fund for Agricultural Development', short: 'IFAD', logo: 'ifad', h: 50, clients: ['IFAD'], ids: ['mopan-ifad'] },
   { slug: 'asdb', name: 'Asian Development Bank', short: 'ADB', logo: 'asdb', h: 44, clients: ['ADB'], ids: ['mopan-asdb'] },
   { slug: 'world-bank', name: 'World Bank Group', short: 'World Bank Group', tile: 'World Bank', logo: 'wbg', h: 24, clients: ['World Bank Group'], ids: ['mopan-world-bank', 'mopan-ifc'] },
-  { slug: 'gef', name: 'Global Environment Facility', short: 'GEF', logo: 'gef', h: 42, clients: ['GEF'] },
+  { slug: 'gef', name: 'Global Environment Facility', short: 'GEF', clients: ['GEF'] },
   { slug: 'idb', name: 'Inter-American Development Bank Group', short: 'IDB', logo: 'idb', h: 32, ids: ['mopan-idb-invest'] },
   { slug: 'fao', name: 'Food and Agriculture Organization', short: 'FAO', logo: 'fao', h: 46, clients: ['FAO'] },
   { slug: 'unep', name: 'United Nations Environment Programme', short: 'UNEP', logo: 'unep', h: 48, ids: ['mopan-unep'] },

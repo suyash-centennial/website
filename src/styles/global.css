@@ -146,6 +146,9 @@ p { margin: 0 0 1em; max-width: 46rem; color: var(--body); }
 .row { display: grid; grid-template-columns: 130px 1fr 110px; gap: 24px; align-items: baseline; border-top: 1px solid var(--line); padding: 20px 0; }
 .rows .row:last-child { border-bottom: 1px solid var(--line); }
 .row .client { color: var(--accent-ink); font-weight: 600; font-size: 14.5px; }
+.clogo { display: inline-flex; align-items: center; gap: 8px; translate: 0 6px; }
+.clogo img { height: 30px; width: auto; max-width: 112px; object-fit: contain; }
+.clogo span { font-size: 13.5px; }
 .row h3 { font-size: 19.5px; margin: 0 0 4px; line-height: 1.3; }
 .row h3 a { color: var(--heading); }
 .row .office { font-size: 14.5px; color: var(--muted); }
@@ -914,3 +917,5 @@ a.wc-in:hover .wc-title { color: var(--blue); }
   .seg { width: 100%; } .seg button { flex: 1 1 auto; justify-content: center; padding: 8px; font-size: 13.5px; }
   .wsector, .wsector select { width: 100%; max-width: none; }
 }
+.pb-txt { font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: .04em; color: var(--muted); opacity: .75; transition: color .2s, opacity .2s; }
+.pb[aria-pressed='true'] .pb-txt, .pb:hover .pb-txt { color: var(--heading); opacity: 1; }

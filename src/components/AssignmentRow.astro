@@ -4,10 +4,16 @@ import { hasPage, years } from '../lib';
 interface Props { a: CollectionEntry<'assignments'>; partners?: string }
 const { a, partners = '' } = Astro.props;
 const d = a.data;
+// Client logos for the list; clients without one show their name.
+const LOGOS: Record<string, [string, boolean]> = {
+  'OECD / MOPAN': ['oecd', true], 'JICA': ['jica', true], 'World Bank Group': ['wbg', true], 'CAF': ['caf', true], 'ADB': ['asdb', true],
+  'AfDB': ['afdb', false], 'IFAD': ['ifad', false], 'FAO': ['fao', false], 'IsDB': ['isdb', false],
+};
+const logo = LOGOS[d.client];
 const search = [d.title, d.client, d.office, d.region, ...(d.sectors as string[])].filter(Boolean).join(' ').toLowerCase();
 ---
 <li class="row" data-client={d.client} data-line={d.line} data-sectors={d.sectors.join("|")} data-partners={partners} data-s={search}>
-  <span class="client">{d.client}</span>
+  <span class="client">{logo ? <span class="clogo"><img src={`/images/institutions/${logo[0]}.png`} alt={logo[1] ? d.client : ""} loading="lazy" />{!logo[1] && <span>{d.client}</span>}</span> : d.client}</span>
   <div>
     <h3>{hasPage(a) ? <a href={`/experience/${a.id}/`}>{d.title}</a> : d.title}</h3>
     <div class="office">{[d.office, d.line].filter(Boolean).join(' · ')}</div>

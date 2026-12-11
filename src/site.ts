@@ -28,7 +28,7 @@ export const INSTITUTIONS = [
   { name: 'Inter-American Development Bank', logo: 'idb', h: 32 },
   { name: 'Japan International Cooperation Agency', logo: 'jica', h: 42 },
   { name: 'World Bank Group', logo: 'wbg', h: 24 },
-  { name: 'Global Environment Facility', logo: 'gef', h: 42 },
+  { name: 'Islamic Development Bank', logo: 'isdb', h: 42 },
   { name: 'OECD / MOPAN', logo: 'oecd', h: 28 },
   { name: 'United Nations Development Programme', logo: 'undp', h: 52 },
   { name: 'Food and Agriculture Organization', logo: 'fao', h: 46 },
