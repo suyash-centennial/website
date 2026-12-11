@@ -4,8 +4,9 @@ import { hasPage, years } from '../lib';
 interface Props { a: CollectionEntry<'assignments'>; partners?: string }
 const { a, partners = '' } = Astro.props;
 const d = a.data;
+const search = [d.title, d.client, d.office, d.region, ...(d.sectors as string[])].filter(Boolean).join(' ').toLowerCase();
 ---
-<li class="row" data-client={d.client} data-line={d.line} data-sectors={d.sectors.join("|")} data-partners={partners}>
+<li class="row" data-client={d.client} data-line={d.line} data-sectors={d.sectors.join("|")} data-partners={partners} data-s={search}>
   <span class="client">{d.client}</span>
   <div>
     <h3>{hasPage(a) ? <a href={`/experience/${a.id}/`}>{d.title}</a> : d.title}</h3>

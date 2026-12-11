@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import WorkCard from '../../components/WorkCard.astro';
+import AssignmentRow from '../../components/AssignmentRow.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { publishedAssignments } from '../../lib';
 import { PARTNERS, PARTNER_ROW, workFor } from '../../data/partners';
@@ -57,7 +57,7 @@ const partnersOf = (id: string) => partners.filter((p) => workFor(p, items).some
         </div>
       ))}
       <p class="count" aria-live="polite"><span id="count">{items.length}</span> <span id="countw">assignments</span></p>
-      <ul class="wgrid" id="rows">{items.map((a) => <WorkCard a={a} partners={partnersOf(a.id)} />)}</ul>
+      <ul class="rows" id="rows">{items.map((a) => <AssignmentRow a={a} partners={partnersOf(a.id)} />)}</ul>
       <p class="xd-none" id="wnone" hidden>No assignments match these filters.</p>
     </div>
   </section>
