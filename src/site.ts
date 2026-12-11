@@ -9,7 +9,7 @@ export const SITE = {
   email: 'contact@centennial-advisory.com',
   // Where the expert network form posts (multipart form data, including the CV file).
   // Empty: the form opens an email to `email` with the details filled in and asks the sender to attach their CV.
-  expertFormEndpoint: '',
+  expertFormEndpoint: '/api/expert-network',
 };
 
 export const NAV = [

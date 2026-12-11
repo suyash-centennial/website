@@ -1,14 +1,29 @@
-// Cloudflare Workers config. The site is plain static files built by Astro into ./dist.
+// Cloudflare Workers config. The site is plain static files built by Astro into ./dist;
+// worker/index.js only handles /api/* (expert network submissions).
 {
   "name": "centennial-advisory",
+  "main": "worker/index.js",
   "compatibility_date": "2026-09-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Only API routes run the Worker; everything else is served as static files.
+    "run_worker_first": ["/api/*"],
     // Serve our own styled 404 page for unknown addresses.
     "not_found_handling": "404-page",
     // /about and /about/ both work.
     "html_handling": "auto-trailing-slash"
   },
+  // Private storage for expert network CVs and details. Created automatically on first deploy.
+  "r2_buckets": [{ "binding": "SUBMISSIONS", "bucket_name": "centennial-expert-network" }],
+  "vars": {
+    "NOTIFY_TO": "contact@centennial-advisory.com",
+    "NOTIFY_FROM": "website@centennial-advisory.com"
+  },
+  // Email notifications: enable once centennial-advisory.com is on Cloudflare and onboarded to
+  // Email Service (Compute > Email Service), with contact@centennial-advisory.com verified. Then uncomment:
+  // "send_email": [{ "name": "EMAIL", "allowed_destination_addresses": ["contact@centennial-advisory.com"] }],
+  "observability": { "enabled": true },
   // Keep the *.workers.dev address and per-branch preview links.
   "workers_dev": true,
   "preview_urls": true

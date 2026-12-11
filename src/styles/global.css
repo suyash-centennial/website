@@ -960,3 +960,4 @@ a.wc-in:hover .wc-title { color: var(--blue); }
   .jgrid { grid-template-columns: 1fr; }
   .jform { padding: 22px 18px; }
 }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
