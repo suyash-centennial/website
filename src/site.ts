@@ -7,6 +7,9 @@ export const SITE = {
     'Centennial Advisory provides strategic and policy advice, independent evaluation and rigorous analysis to multilateral development banks, United Nations agencies, global funds, governments and other development partners.',
   location: 'Washington DC',
   email: 'contact@centennial-advisory.com',
+  // Where the expert network form posts (multipart form data, including the CV file).
+  // Empty: the form opens an email to `email` with the details filled in and asks the sender to attach their CV.
+  expertFormEndpoint: '',
 };
 
 export const NAV = [

@@ -919,3 +919,44 @@ a.wc-in:hover .wc-title { color: var(--blue); }
 }
 .pb-txt { font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: .04em; color: var(--muted); opacity: .75; transition: color .2s, opacity .2s; }
 .pb[aria-pressed='true'] .pb-txt, .pb:hover .pb-txt { color: var(--heading); opacity: 1; }
+
+/* ---------- Expert network form ---------- */
+.join { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+.join-intro { position: sticky; top: 100px; }
+.join-intro h2 { margin: 0 0 16px; }
+.jform { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 30px 30px 26px; display: grid; gap: 18px; }
+.jgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.f { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.f > span, .f legend { font-size: 14px; font-weight: 600; color: var(--heading); padding: 0; }
+.f i, .consent i { font-style: normal; color: var(--accent-ink); }
+.f input:not([type=file]):not([type=checkbox]), .f textarea { font: inherit; font-size: 15.5px; color: var(--ink); background: var(--parchment); border: 1px solid var(--chip); border-radius: 6px; padding: 10px 12px; width: 100%; transition: border-color .15s, box-shadow .15s, background .15s; }
+.f textarea { resize: vertical; }
+.f input:focus, .f textarea:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(15,156,150,.15); }
+.tried .f input:invalid, .tried .consent input:invalid + span { border-color: #B54848; color: inherit; }
+.tried .consent input:invalid + span { color: #8C2F2F; }
+.jchips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.jchip input { position: absolute; opacity: 0; pointer-events: none; }
+.jchip span { display: inline-block; font-size: 14.5px; color: var(--body); border: 1px solid var(--chip); border-radius: 40px; padding: 6px 14px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.jchip input:checked + span { background: var(--heading); border-color: var(--heading); color: #fff; }
+.jchip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.drop { position: relative; }
+.drop input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.drop-ui { display: block; text-align: center; border: 1.5px dashed var(--chip); border-radius: 6px; padding: 20px; font-size: 15px; color: var(--body); background: var(--parchment); transition: border-color .15s, background .15s; }
+.drop-ui b { color: var(--accent-ink); }
+.drop-ui small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); font-weight: 400; }
+.drop.over .drop-ui, .drop:hover .drop-ui { border-color: var(--accent); background: #F0F8F8; }
+.drop.has .drop-ui { border-style: solid; border-color: var(--accent); }
+.tried .drop input:invalid + .drop-ui { border-color: #B54848; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--body); line-height: 1.5; }
+.consent input { margin-top: 3px; accent-color: var(--accent); }
+.jactions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.jactions .button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.jstatus { margin: 0; font-size: 14.5px; color: var(--muted); }
+.jstatus.ok { color: var(--accent-ink); } .jstatus.err { color: #8C2F2F; }
+.join-btn { align-self: end; white-space: nowrap; }
+@media (max-width: 900px) {
+  .join { grid-template-columns: 1fr; gap: 28px; }
+  .join-intro { position: static; }
+  .jgrid { grid-template-columns: 1fr; }
+  .jform { padding: 22px 18px; }
+}

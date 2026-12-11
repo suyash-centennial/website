@@ -15,16 +15,83 @@ import { SITE } from '../site';
       </div>
     </div>
   </section>
-  <section class="band stone" id="experts">
+  <section class="band stone" id="join">
     <div class="wrap">
-      <div class="split">
-        <h2>Join Our Expert Network</h2>
-        <div>
+      <div class="join">
+        <div class="join-intro">
+          <div class="label">Expert network</div>
+          <h2 id="experts">Join Our Expert Network</h2>
           <p>Centennial is committed to expanding its network of experienced development professionals, independent evaluators, sector specialists and research and analytical experts.</p>
           <p>We welcome expressions of interest from professionals who share our commitment to independence, analytical excellence and development impact.</p>
-          <a class="button" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Expert network: expression of interest')}`}>Send your CV</a>
         </div>
+        <form class="jform" id="jform" data-endpoint={SITE.expertFormEndpoint} data-email={SITE.email} enctype="multipart/form-data" novalidate>
+          <div class="jgrid">
+            <label class="f"><span>Full name <i>*</i></span><input name="name" required autocomplete="name" /></label>
+            <label class="f"><span>Email <i>*</i></span><input name="email" type="email" required autocomplete="email" /></label>
+            <label class="f"><span>Current role and organization</span><input name="role" autocomplete="organization-title" /></label>
+            <label class="f"><span>LinkedIn profile</span><input name="linkedin" type="url" placeholder="https://" /></label>
+          </div>
+          <fieldset class="f">
+            <legend>Areas of expertise</legend>
+            <div class="jchips">
+              {['Independent evaluation', 'Strategy and governance', 'Development finance', 'Economic research and analytics', 'Sector specialist'].map((x) => (
+                <label class="jchip"><input type="checkbox" name="expertise" value={x} /><span>{x}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="jgrid">
+            <label class="f"><span>Institutional experience</span><input name="institutions" placeholder="For example World Bank, AfDB, IFAD" /></label>
+            <label class="f"><span>Working languages</span><input name="languages" /></label>
+          </div>
+          <label class="f drop" id="jdrop">
+            <span>CV <i>*</i></span>
+            <input name="cv" type="file" accept=".pdf,.doc,.docx" required />
+            <span class="drop-ui"><b>Choose a file</b> or drag it here<small>PDF or Word, up to 10 MB</small></span>
+          </label>
+          <label class="f"><span>Message</span><textarea name="message" rows="4"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required /><span>I agree that Centennial Advisory may keep my CV and contact details and contact me about relevant assignments. <i>*</i></span></label>
+          <div class="jactions">
+            <button class="button" type="submit">Submit</button>
+            <p class="jstatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
     </div>
   </section>
 </Base>
+<script>
+  const form = document.getElementById('jform') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.jstatus')!;
+    const drop = document.getElementById('jdrop')!;
+    const file = form.querySelector<HTMLInputElement>('input[type=file]')!;
+    const ui = drop.querySelector<HTMLElement>('.drop-ui')!;
+    const showFile = () => { const f = file.files?.[0]; if (f) ui.innerHTML = `<b>${f.name.replace(/[<>&]/g, '')}</b><small>${(f.size / 1048576).toFixed(1)} MB · choose another file to replace</small>`; drop.classList.toggle('has', !!f); };
+    file.addEventListener('change', showFile);
+    ['dragenter', 'dragover'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach((e) => drop.addEventListener(e, () => drop.classList.remove('over')));
+    drop.addEventListener('drop', (ev) => { ev.preventDefault(); const dt = (ev as DragEvent).dataTransfer; if (dt?.files.length) { file.files = dt.files; showFile(); } });
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      form.classList.add('tried');
+      const f = file.files?.[0];
+      if (!form.checkValidity()) { status.textContent = 'Please complete the required fields.'; status.className = 'jstatus err'; return; }
+      if (f && f.size > 10 * 1048576) { status.textContent = 'The CV file is larger than 10 MB.'; status.className = 'jstatus err'; return; }
+      const data = new FormData(form);
+      const endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        status.textContent = 'Sending…'; status.className = 'jstatus';
+        try {
+          const r = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!r.ok) throw new Error(String(r.status));
+          form.reset(); ui.innerHTML = '<b>Choose a file</b> or drag it here<small>PDF or Word, up to 10 MB</small>'; drop.classList.remove('has'); form.classList.remove('tried');
+          status.textContent = 'Thank you. Your details have been received.'; status.className = 'jstatus ok';
+        } catch { status.textContent = `Something went wrong. Please email your CV to ${form.dataset.email}.`; status.className = 'jstatus err'; }
+        return;
+      }
+      const lines = ['Name: ' + data.get('name'), 'Email: ' + data.get('email'), 'Current role: ' + (data.get('role') || ''), 'LinkedIn: ' + (data.get('linkedin') || ''), 'Areas of expertise: ' + data.getAll('expertise').join(', '), 'Institutional experience: ' + (data.get('institutions') || ''), 'Working languages: ' + (data.get('languages') || ''), '', String(data.get('message') || ''), '', '[Please attach your CV]'];
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Expert network: expression of interest')}&body=${encodeURIComponent(lines.join('\n'))}`;
+      status.textContent = 'Your email app should open with your details filled in. Please attach your CV before sending.'; status.className = 'jstatus ok';
+    });
+  }
+</script>
