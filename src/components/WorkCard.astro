@@ -1,0 +1,41 @@
+---
+// Our Work card: client mark, years, title, office, service and cover thumbnail where a report cover exists.
+import type { CollectionEntry } from 'astro:content';
+import { hasPage, years, coverFor } from '../lib';
+import { PARTNERS } from '../data/partners';
+import Icon from './Icon.astro';
+interface Props { a: CollectionEntry<'assignments'>; partners?: string; i?: number }
+const { a, partners = '' } = Astro.props;
+const d = a.data;
+const p = PARTNERS.find((x) => (x.clients ?? []).includes(d.client) && x.logo);
+const cover = coverFor(a.id);
+const WORDMARK = ['oecd', 'jica', 'wbg', 'idb', 'caf', 'asdb'];
+const href = hasPage(a) ? `/experience/${a.id}/` : undefined;
+const Tag = href ? 'a' : 'div';
+const LINE: Record<string, [string, string, string]> = {
+  Evaluation: ['evaluation', 'Evaluation', 'l-eval'],
+  Advisory: ['strategy', 'Advisory', 'l-adv'],
+  'Research and Analysis': ['research', 'Research and Analysis', 'l-res'],
+};
+const [ic, label, cls] = LINE[d.line] ?? ['research', d.line, 'l-res'];
+const search = [d.title, d.client, d.office, d.region, ...(d.sectors as string[])].filter(Boolean).join(' ').toLowerCase();
+---
+<li class={`row wcard ${cls}`} data-client={d.client} data-line={d.line} data-sectors={d.sectors.join('|')} data-partners={partners} data-s={search}>
+  <Tag class="wc-in" href={href}>
+    <span class="wc-top">
+      <span class="wc-client">{p && <img src={`/images/institutions/${p.logo}.png`} alt={WORDMARK.includes(p.logo!) ? d.client : ""} />}{(!p || !WORDMARK.includes(p.logo!)) && <b>{d.client}</b>}</span>
+      {d.ongoing ? <span class="wc-live">Ongoing</span> : <span class="wc-yr">{years(a)}</span>}
+    </span>
+    <span class="wc-main">
+      <span class="wc-txt">
+        <span class="wc-title">{d.title}</span>
+        {d.office && <span class="wc-office">{d.office}</span>}
+      </span>
+      {cover && <img class="wc-cover" src={cover} alt="" loading="lazy" />}
+    </span>
+    <span class="wc-foot">
+      <span class="wc-line"><Icon name={ic} />{label}</span>
+      {href && <span class="wc-go" aria-hidden="true">→</span>}
+    </span>
+  </Tag>
+</li>

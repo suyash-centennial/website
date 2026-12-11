@@ -50,7 +50,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script>
       const h = document.documentElement;
       if (h.classList.contains('anim')) {
-        const GROUPS = '.practices, .latest, .ccards, .sectors, .stages, .xgrid, .people, .grid-3, .grid-4';
+        const GROUPS = '.practices, .latest, .ccards, .sectors, .stages, .xgrid, .people, .grid-3, .grid-4, .wgrid';
         const SINGLES = '.section-head, .pp-top > *, .outlook, .label.center';
         const els: HTMLElement[] = [];
         document.querySelectorAll<HTMLElement>(SINGLES).forEach((el) => { el.dataset.rv = ''; els.push(el); });

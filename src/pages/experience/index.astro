@@ -1,13 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import AssignmentRow from '../../components/AssignmentRow.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import Icon from '../../components/Icon.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { publishedAssignments } from '../../lib';
 import { PARTNERS, PARTNER_ROW, workFor } from '../../data/partners';
 const items = await publishedAssignments();
 const count = (k: string, v: string) => items.filter((a) => (a.data as any)[k] === v).length;
 const lines = ['Evaluation', 'Advisory', 'Research and Analysis'].filter((l) => count('line', l));
+const LINE_IC: Record<string, string> = { Evaluation: 'evaluation', Advisory: 'strategy', 'Research and Analysis': 'research' };
 const SECTORS = ['Agriculture and rural development', 'Climate change and environment', 'Energy', 'Transport, water and ICT infrastructure', 'Finance and private sector development', 'Education', 'Health', 'Governance and public sector management'];
 const inSector = (s: string) => items.filter((a) => (a.data.sectors as string[]).includes(s)).length;
 const sectors = SECTORS.filter((s) => inSector(s));
@@ -30,21 +32,25 @@ const partnersOf = (id: string) => partners.filter((p) => workFor(p, items).some
       </div>
     </div>
   </section>
-  <section class="band">
+  <section class="band work">
     <div class="wrap">
-      <div class="filters" role="group" aria-label="Filter by service">
-        <span class="fl">Service</span>
-        <div class="chips">
-        <button class="chip" type="button" data-filter="line" data-value="" aria-pressed="true">All</button>
-        {lines.map((l) => <button class="chip" type="button" data-filter="line" data-value={l} aria-pressed="false">{l}</button>)}
+      <div class="wtools">
+        <label class="xd-search wsearch">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="sr">Search assignments</span>
+          <input type="search" id="wq" placeholder="Search assignments" autocomplete="off" />
+        </label>
+        <div class="seg" role="group" aria-label="Filter by service">
+          <button type="button" data-filter="line" data-value="" aria-pressed="true">All services</button>
+          {lines.map((l) => <button type="button" data-filter="line" data-value={l} aria-pressed="false"><Icon name={LINE_IC[l]} />{l} <span class="n">{count('line', l)}</span></button>)}
         </div>
-      </div>
-      <div class="filters" role="group" aria-label="Filter by sector">
-        <span class="fl">Sector</span>
-        <div class="chips">
-        <button class="chip" type="button" data-filter="sector" data-value="" aria-pressed="true">All</button>
-        {sectors.map((s) => <button class="chip" type="button" data-filter="sector" data-value={s} aria-pressed="false">{s} ({inSector(s)})</button>)}
-        </div>
+        <label class="wsector">
+          <span class="sr">Filter by sector</span>
+          <select id="wsector">
+            <option value="">All sectors</option>
+            {sectors.map((x) => <option value={x}>{x} ({inSector(x)})</option>)}
+          </select>
+        </label>
       </div>
       {partners.map((p) => (
         <div class="ppanel" data-for={p.slug} hidden>
@@ -53,34 +59,45 @@ const partnersOf = (id: string) => partners.filter((p) => workFor(p, items).some
         </div>
       ))}
       <p class="count" aria-live="polite"><span id="count">{items.length}</span> <span id="countw">assignments</span></p>
-      <ul class="rows" id="rows">{items.map((a) => <AssignmentRow a={a} partners={partnersOf(a.id)} />)}</ul>
+      <ul class="wgrid" id="rows">{items.map((a) => <WorkCard a={a} partners={partnersOf(a.id)} />)}</ul>
+      <p class="xd-none" id="wnone" hidden>No assignments match these filters.</p>
     </div>
   </section>
   <ContactBand />
 </Base>
 <script>
-  const state: Record<string, string> = { partner: '', line: '', sector: '' };
+  const state: Record<string, string> = { partner: '', line: '', sector: '', q: '' };
   const panels = Array.from(document.querySelectorAll<HTMLElement>('.ppanel'));
   const rows = Array.from(document.querySelectorAll<HTMLElement>('#rows .row'));
   const count = document.getElementById('count');
+  const sel = document.getElementById('wsector') as HTMLSelectElement | null;
+  const qIn = document.getElementById('wq') as HTMLInputElement | null;
+  const apply = () => {
+    let shown = 0;
+    rows.forEach((r) => {
+      const ok = (!state.partner || (r.dataset.partners ?? '').split('|').includes(state.partner)) && (!state.line || r.dataset.line === state.line) && (!state.sector || (r.dataset.sectors ?? '').split('|').includes(state.sector)) && (!state.q || (r.dataset.s ?? '').includes(state.q));
+      r.hidden = !ok; if (ok) shown++;
+    });
+    panels.forEach((p) => { p.hidden = p.dataset.for !== state.partner; });
+    if (count) count.textContent = String(shown);
+    const w = document.getElementById('countw'); if (w) w.textContent = shown === 1 ? 'assignment' : 'assignments';
+    const none = document.getElementById('wnone'); if (none) none.hidden = shown > 0;
+  };
   document.querySelectorAll<HTMLButtonElement>('button[data-filter]').forEach((chip) => {
     chip.addEventListener('click', () => {
       const key = chip.dataset.filter!;
       state[key] = chip.dataset.value ?? '';
       document.querySelectorAll<HTMLButtonElement>(`button[data-filter="${key}"]`).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-      let shown = 0;
-      rows.forEach((r) => {
-        const ok = (!state.partner || (r.dataset.partners ?? '').split('|').includes(state.partner)) && (!state.line || r.dataset.line === state.line) && (!state.sector || (r.dataset.sectors ?? '').split('|').includes(state.sector));
-        r.hidden = !ok; if (ok) shown++;
-      });
-      panels.forEach((p) => { p.hidden = p.dataset.for !== state.partner; });
-      if (count) count.textContent = String(shown);
-      const w = document.getElementById('countw'); if (w) w.textContent = shown === 1 ? 'assignment' : 'assignments';
+      apply();
     });
   });
+  sel?.addEventListener('change', () => { state.sector = sel.value; apply(); });
+  qIn?.addEventListener('input', () => { state.q = qIn.value.trim().toLowerCase(); apply(); });
   const q = new URLSearchParams(location.search);
-  ['partner', 'line', 'sector'].forEach((k) => {
+  ['partner', 'line'].forEach((k) => {
     const v = q.get(k);
     if (v) document.querySelectorAll<HTMLButtonElement>(`button[data-filter="${k}"]`).forEach((c) => { if (c.dataset.value === v) c.click(); });
   });
+  const sv = q.get('sector');
+  if (sv && sel) { sel.value = sv; state.sector = sv; apply(); }
 </script>
