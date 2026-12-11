@@ -4,10 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import PersonCard from '../../components/PersonCard.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { sortedPeople } from '../../lib';
-import { EXPERTS } from '../../data/experts';
-import { EXPERT_DETAILS } from '../../data/expert-details';
-const slug = (n: string) => 'x-' + n.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
-const experts = [...EXPERTS].sort((a, b) => a.sort.localeCompare(b.sort));
+import ExpertsDirectory from '../../components/ExpertsDirectory.astro';
 const people = await sortedPeople();
 ---
 <Base title="Our People" description="Centennial Advisory's leadership and network of experts: former senior executives of international development institutions, independent evaluators, economists, sector specialists and regional experts.">
@@ -23,42 +20,11 @@ const people = await sortedPeople();
   </section>
   <section class="band stone" aria-labelledby="experts">
     <div class="wrap">
-      <div class="label" id="experts">Senior experts</div>
-      <ul class="experts">
-        {experts.map((e) => {
-          const d = EXPERT_DETAILS[e.name];
-          const id = slug(e.name);
-          return d ? (
-            <li class="x">
-              <h3><button type="button" class="x-name" aria-expanded="false" aria-controls={id}>{e.name}<span class="x-ic" aria-hidden="true"></span></button></h3>
-              <p>{e.bio}</p>
-              <div class="x-more" id={id} hidden>
-                {d.more.map((m) => <p>{m}</p>)}
-                {d.selected && (<div class="x-sel"><span class="x-lab">Selected experience</span><ul>{d.selected.map((x) => <li>{x}</li>)}</ul></div>)}
-                {(d.edu || d.languages) && (
-                  <div class="x-facts">
-                    {d.edu && <p class="x-edu"><span class="x-lab">Education</span>{d.edu}</p>}
-                    {d.languages && <p class="x-edu"><span class="x-lab">Languages</span>{d.languages}</p>}
-                  </div>
-                )}
-              </div>
-            </li>
-          ) : <li><h3>{e.name}</h3><p>{e.bio}</p></li>;
-        })}
-      </ul>
+      <div class="section-head">
+        <div><div class="label">Our network</div><h2 id="experts">Senior experts</h2></div>
+      </div>
+      <ExpertsDirectory />
     </div>
   </section>
   <ContactBand />
 </Base>
-<script>
-  document.querySelectorAll<HTMLButtonElement>('.x-name').forEach((b) => {
-    b.addEventListener('click', () => {
-      const panel = document.getElementById(b.getAttribute('aria-controls')!);
-      if (!panel) return;
-      const open = b.getAttribute('aria-expanded') === 'true';
-      b.setAttribute('aria-expanded', String(!open));
-      panel.hidden = open;
-      b.closest('li')?.classList.toggle('open', !open);
-    });
-  });
-</script>

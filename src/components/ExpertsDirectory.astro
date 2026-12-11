@@ -1,0 +1,204 @@
+---
+// Senior experts directory: searchable, filterable cards; a side panel opens each expert's full profile.
+import { EXPERTS } from '../data/experts';
+import { EXPERT_DETAILS } from '../data/expert-details';
+
+const INSTITUTIONS: { key: string; label: string; re: RegExp }[] = [
+  { key: 'wbg', label: 'World Bank Group', re: /World Bank|\bIFC\b|\bMIGA\b|Independent Evaluation Group|\bIEG\b/ },
+  { key: 'afdb', label: 'AfDB', re: /African Development (Bank|Fund)|\bAfDB\b/ },
+  { key: 'ifad', label: 'IFAD', re: /\bIFAD\b/ },
+  { key: 'adb', label: 'ADB', re: /Asian Development Bank|\bADB\b/ },
+  { key: 'imf', label: 'IMF', re: /\bIMF\b|International Monetary Fund/ },
+  { key: 'un', label: 'UN system', re: /\bUNDP\b|\bUNEP\b|\bUNFPA\b|\bUNESCO\b|\bFAO\b|\bILO\b|\bWHO\b|United Nations|\bUNCDF\b/ },
+  { key: 'idb', label: 'IDB', re: /Inter-American Development Bank|\bIDB\b/ },
+  { key: 'ebrd', label: 'EBRD', re: /\bEBRD\b/ },
+  { key: 'isdb', label: 'IsDB', re: /\bIsDB\b|Islamic Development Bank/ },
+  { key: 'oecd', label: 'OECD and MOPAN', re: /\bOECD\b|\bMOPAN\b/ },
+  { key: 'climate', label: 'GEF and climate funds', re: /\bGEF\b|Green Climate Fund|Climate Investment Funds/ },
+];
+
+const slug = (n: string) => n.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const initials = (n: string) => {
+  const w = n.replace(/\b[A-Z]\.\s?/g, '').split(/\s+/).filter(Boolean);
+  return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
+};
+const TONES = ['t1', 't2', 't3', 't4'];
+
+const experts = [...EXPERTS]
+  .sort((a, b) => a.sort.localeCompare(b.sort))
+  .map((e, i) => {
+    const d = EXPERT_DETAILS[e.name];
+    const text = [e.bio, ...(d?.more ?? []), ...(d?.selected ?? [])].join(' ');
+    const insts = INSTITUTIONS.filter((x) => x.re.test(text));
+    return { ...e, d, id: slug(e.name), ini: initials(e.name), tone: TONES[i % TONES.length], insts, search: `${e.name} ${text}`.toLowerCase() };
+  });
+const counts = Object.fromEntries(INSTITUTIONS.map((x) => [x.key, experts.filter((e) => e.insts.some((i) => i.key === x.key)).length]));
+const chips = INSTITUTIONS.filter((x) => counts[x.key] >= 3);
+const INITIAL = 12;
+---
+<div class="xd" data-initial={INITIAL}>
+  <div class="xd-bar">
+    <label class="xd-search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="sr">Search experts</span>
+      <input type="search" placeholder="Search by name, institution or expertise" autocomplete="off" />
+    </label>
+    <div class="xd-chips" role="group" aria-label="Filter by institutional experience">
+      <span class="xd-fl">Institutional experience</span>
+      <button type="button" class="chip" data-f="" aria-pressed="true">All <span class="n">{experts.length}</span></button>
+      {chips.map((c) => <button type="button" class="chip" data-f={c.key} aria-pressed="false">{c.label} <span class="n">{counts[c.key]}</span></button>)}
+    </div>
+  </div>
+  <p class="xd-count" aria-live="polite"><span>{experts.length}</span> experts</p>
+
+  <ul class="xgrid">
+    {experts.map((e, i) => {
+      const inner = (
+        <>
+          <span class:list={['mono', e.tone]} aria-hidden="true">{e.ini}</span>
+          <span class="xc-name">{e.name}</span>
+          <span class="xc-bio">{e.bio}</span>
+          {e.insts.length > 0 && <span class="xc-tags">{e.insts.slice(0, 3).map((x) => <span>{x.label}</span>)}</span>}
+          {e.d && <span class="xc-cta">View profile <span aria-hidden="true">→</span></span>}
+        </>
+      );
+      return (
+        <li class:list={['xc', i >= INITIAL && 'later']} data-inst={e.insts.map((x) => x.key).join(' ')} data-s={e.search} id={`expert-${e.id}`}>
+          {e.d ? <button type="button" class="xc-in" data-x={e.id} aria-haspopup="dialog">{inner}</button> : <div class="xc-in">{inner}</div>}
+        </li>
+      );
+    })}
+  </ul>
+  <p class="xd-none" hidden>No experts match this search.</p>
+  <div class="xd-more"><button type="button" class="btn-ghost">Show all {experts.length} experts</button></div>
+
+  {experts.filter((e) => e.d).map((e) => (
+    <template id={`tpl-${e.id}`} data-name={e.name}>
+      <header class="xp-head">
+        <span class:list={['mono', 'lg', e.tone]} aria-hidden="true">{e.ini}</span>
+        <div>
+          <h2 id="xp-title">{e.name}</h2>
+          {e.insts.length > 0 && <div class="xp-tags">{e.insts.map((x) => <span>{x.label}</span>)}</div>}
+        </div>
+      </header>
+      <div class="xp-body">
+        {e.d!.more.map((m) => <p>{m}</p>)}
+        {e.d!.selected && (
+          <section class="xp-sel">
+            <h3>Selected experience</h3>
+            <ol>{e.d!.selected.map((s) => <li>{s}</li>)}</ol>
+          </section>
+        )}
+        {(e.d!.edu || e.d!.languages) && (
+          <dl class="xp-facts">
+            {e.d!.edu && <div><dt>Education</dt><dd>{e.d!.edu}</dd></div>}
+            {e.d!.languages && <div><dt>Languages</dt><dd>{e.d!.languages}</dd></div>}
+          </dl>
+        )}
+      </div>
+    </template>
+  ))}
+
+  <div class="xp" hidden>
+    <div class="xp-scrim" data-close></div>
+    <div class="xp-panel" role="dialog" aria-modal="true" aria-labelledby="xp-title">
+      <button type="button" class="xp-close" data-close aria-label="Close profile">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="xp-content"></div>
+      <nav class="xp-nav" aria-label="Browse experts">
+        <button type="button" class="xp-prev"><span aria-hidden="true">←</span> <span class="nm"></span></button>
+        <button type="button" class="xp-next"><span class="nm"></span> <span aria-hidden="true">→</span></button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.xd');
+  if (root) {
+    const cards = [...root.querySelectorAll<HTMLLIElement>('.xc')];
+    const input = root.querySelector<HTMLInputElement>('.xd-search input')!;
+    const chipBtns = [...root.querySelectorAll<HTMLButtonElement>('.xd-chips .chip')];
+    const countEl = root.querySelector<HTMLElement>('.xd-count span')!;
+    const none = root.querySelector<HTMLElement>('.xd-none')!;
+    const moreWrap = root.querySelector<HTMLElement>('.xd-more')!;
+    let filter = '';
+    let expanded = false;
+
+    const apply = () => {
+      const q = input.value.trim().toLowerCase();
+      const active = q !== '' || filter !== '';
+      let n = 0;
+      cards.forEach((c) => {
+        const ok = (!filter || (c.dataset.inst ?? '').split(' ').includes(filter)) && (!q || (c.dataset.s ?? '').includes(q));
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      root.classList.toggle('all', active || expanded);
+      moreWrap.hidden = active || expanded;
+      countEl.textContent = String(n);
+      none.hidden = n > 0;
+    };
+    input.addEventListener('input', apply);
+    chipBtns.forEach((b) => b.addEventListener('click', () => {
+      filter = b.dataset.f ?? '';
+      chipBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }));
+    moreWrap.querySelector('button')!.addEventListener('click', () => { expanded = true; apply(); });
+
+    // Profile panel
+    const panel = root.querySelector<HTMLElement>('.xp')!;
+    const content = panel.querySelector<HTMLElement>('.xp-content')!;
+    const prev = panel.querySelector<HTMLButtonElement>('.xp-prev')!;
+    const next = panel.querySelector<HTMLButtonElement>('.xp-next')!;
+    const ids = [...root.querySelectorAll<HTMLButtonElement>('.xc-in[data-x]')].map((b) => b.dataset.x!);
+    let current = -1;
+    let opener: HTMLElement | null = null;
+
+    const nameOf = (i: number) => root.querySelector<HTMLTemplateElement>(`#tpl-${ids[i]}`)?.dataset.name ?? '';
+    const show = (i: number) => {
+      const tpl = root.querySelector<HTMLTemplateElement>(`#tpl-${ids[i]}`);
+      if (!tpl) return;
+      current = i;
+      content.replaceChildren(tpl.content.cloneNode(true));
+      content.scrollTop = 0;
+      panel.querySelector('.xp-panel')!.scrollTop = 0;
+      const p = (i - 1 + ids.length) % ids.length, n = (i + 1) % ids.length;
+      prev.querySelector('.nm')!.textContent = nameOf(p);
+      next.querySelector('.nm')!.textContent = nameOf(n);
+      history.replaceState(null, '', `#${ids[i]}`);
+    };
+    const open = (id: string, from?: HTMLElement) => {
+      const i = ids.indexOf(id);
+      if (i < 0) return;
+      opener = from ?? null;
+      show(i);
+      panel.hidden = false;
+      document.documentElement.classList.add('xp-open');
+      requestAnimationFrame(() => panel.classList.add('in'));
+      panel.querySelector<HTMLButtonElement>('.xp-close')!.focus();
+    };
+    const close = () => {
+      panel.classList.remove('in');
+      document.documentElement.classList.remove('xp-open');
+      history.replaceState(null, '', location.pathname + location.search);
+      setTimeout(() => { panel.hidden = true; }, 220);
+      opener?.focus();
+    };
+    root.querySelectorAll<HTMLButtonElement>('.xc-in[data-x]').forEach((b) => b.addEventListener('click', () => open(b.dataset.x!, b)));
+    panel.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', close));
+    prev.addEventListener('click', () => show((current - 1 + ids.length) % ids.length));
+    next.addEventListener('click', () => show((current + 1) % ids.length));
+    document.addEventListener('keydown', (ev) => {
+      if (panel.hidden) return;
+      if (ev.key === 'Escape') close();
+      if (ev.key === 'ArrowRight') show((current + 1) % ids.length);
+      if (ev.key === 'ArrowLeft') show((current - 1 + ids.length) % ids.length);
+    });
+    const fromHash = location.hash.slice(1);
+    if (fromHash && ids.includes(fromHash)) open(fromHash);
+    apply();
+  }
+</script>
