@@ -3,6 +3,7 @@ import '@fontsource/source-serif-4/600.css';
 import '@fontsource/source-sans-3/400.css';
 import '@fontsource/source-sans-3/600.css';
 import '../styles/global.css';
+import '../styles/themes.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../site';
@@ -16,6 +17,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('theme');
+          if (q === 'current') localStorage.removeItem('ca-theme'); else if (q) localStorage.setItem('ca-theme', q);
+          var t = q && q !== 'current' ? q : localStorage.getItem('ca-theme');
+          if (t) { document.documentElement.dataset.theme = t; document.documentElement.dataset.preview = '1'; }
+          if (q === 'current') document.documentElement.dataset.preview = '1';
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -36,5 +48,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Header />
     <main id="main"><slot /></main>
     <Footer />
+    <script is:inline>
+      (function () {
+        var h = document.documentElement;
+        if (!h.dataset.preview) return;
+        var opts = [['current', 'Current', '#12416E'], ['bright', 'A · Bright', '#10A39D'], ['gradient', 'B · Navy to teal', '#0C7C7D'], ['saffron', 'C · Saffron accent', '#E9A23B'], ['vivid', 'D · Bright + saffron', '#0866C2']];
+        var bar = document.createElement('div'); bar.className = 'theme-pick'; bar.innerHTML = '<span>Colour scheme</span>';
+        opts.forEach(function (o) {
+          var b = document.createElement('button'); b.type = 'button';
+          b.innerHTML = '<i style="background:' + o[2] + '"></i>' + o[1];
+          b.setAttribute('aria-pressed', String((h.dataset.theme || 'current') === o[0]));
+          b.onclick = function () {
+            try { if (o[0] === 'current') localStorage.removeItem('ca-theme'); else localStorage.setItem('ca-theme', o[0]); } catch (e) {}
+            if (o[0] === 'current') delete h.dataset.theme; else h.dataset.theme = o[0];
+            bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          };
+          bar.appendChild(b);
+        });
+        document.body.appendChild(bar);
+      })();
+    </script>
   </body>
 </html>
