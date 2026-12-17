@@ -104,12 +104,12 @@ const S = [
   },
 ];
 const STAGE_ICONS = ['understand', 'design', 'analyze', 'validate', 'deliver'];
-const STAGES = [
-  ['Understand', 'Institutional context, client needs and assignment objectives'],
-  ['Design', 'Tailored methodology and multidisciplinary team'],
-  ['Analyze', 'Evidence collection, consultation and triangulation'],
-  ['Validate', 'Quality assurance, peer review and factual validation'],
-  ['Deliver', 'Credible findings, actionable recommendations and learning'],
+const STAGES: [string, string[]][] = [
+  ['Understand', ['Institutional context', 'Client needs', 'Assignment objectives']],
+  ['Design', ['Tailored methodology', 'Multidisciplinary team']],
+  ['Analyze', ['Evidence collection', 'Consultation', 'Triangulation']],
+  ['Validate', ['Quality assurance', 'Peer review', 'Factual validation']],
+  ['Deliver', ['Credible findings', 'Actionable recommendations', 'Learning']],
 ];
 ---
 <Base title="Our Expertise" description="Independent evaluation and institutional assessments, strategy and governance advice, development finance, and economic research for international development institutions.">
@@ -155,7 +155,7 @@ const STAGES = [
           {s.items.length > 0 && (
             <div class="pp-block">
               <div class="pp-head">
-                <h3>{s.id === 'evaluation' ? 'Selected evaluations' : 'Selected assignments'}</h3>
+                <h3>{s.id === 'evaluation' ? 'Selected Evaluations' : 'Selected Assignments'}</h3>
                 {s.more && <a class="more" href={s.more}>All assignments</a>}
               </div>
               <ul class="ccards">{s.items.map((a) => <CoverCard a={a} />)}</ul>
@@ -163,7 +163,7 @@ const STAGES = [
           )}
           {s.id === 'research' && (
             <div class="pp-block outlook-wrap">
-              <div class="pp-head"><h3>Long-term development outlooks</h3></div>
+              <div class="pp-head"><h3>Long-Term Development Outlooks</h3></div>
               <OutlookMap />
             </div>
           )}
@@ -194,7 +194,7 @@ const STAGES = [
       </div>
       <ol class="stages">
         {STAGES.map(([t, d], i) => (
-          <li><span class="sn"><Icon name={STAGE_ICONS[i]} /></span><span class="st-n">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+          <li><span class="sn"><Icon name={STAGE_ICONS[i]} /></span><span class="st-n">0{i + 1}</span><h3>{t}</h3><ul class="st-list">{d.map((x) => <li>{x}</li>)}</ul></li>
         ))}
       </ol>
     </div>

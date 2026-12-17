@@ -5,6 +5,7 @@ import ContactBand from '../components/ContactBand.astro';
 import WorldMap from '../components/WorldMap.astro';
 import { COUNTRIES, REGIONS } from '../data/countries';
 import { INSTITUTIONS } from '../site';
+import Icon from '../components/Icon.astro';
 const values = [
   ['Integrity and independence', 'We uphold the highest standards of professional ethics, objectivity and intellectual honesty.'],
   ['Excellence and rigor', 'We are committed to analytical excellence, sound methodologies and high-quality deliverables.'],
@@ -12,6 +13,7 @@ const values = [
   ['Contextual sensitivity', 'We recognize the importance of institutional, cultural and country-specific realities.'],
   ['Results and impact', 'We seek to generate practical insights that contribute to sustainable development outcomes.'],
 ];
+const DIST_ICONS = ['finance', 'people', 'validate', 'network', 'climate', 'deliver'];
 const distinguish = [
   ['Institutional insight', 'Deep understanding of the governance, strategies, operations and financing of international development institutions.'],
   ['Complementary expertise', 'A combination of experienced development practitioners, independent evaluators, economists and sector specialists.'],
@@ -46,9 +48,9 @@ const distinguish = [
         <h2>Our Mission</h2>
         <p class="intro">To help development institutions strengthen their effectiveness, accountability and development impact through independent evaluation, strategic advice and rigorous analysis.</p>
       </div>
-      <div class="split">
+      <div class="values-block">
         <h2>Our Values</h2>
-        <ul class="ruled strengths">{values.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+        <ol class="values">{values.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol>
       </div>
     </div>
   </section>
@@ -98,10 +100,8 @@ const distinguish = [
 
   <section class="band">
     <div class="wrap">
-      <div class="split">
-        <h2>What Distinguishes Us</h2>
-        <ul class="ruled strengths">{distinguish.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
-      </div>
+      <div class="section-head"><h2>What Distinguishes Us</h2></div>
+      <ul class="dgrid">{distinguish.map(([a, b], i) => <li><span class="d-ic"><Icon name={DIST_ICONS[i]} /></span><b>{a}</b><span>{b}</span></li>)}</ul>
     </div>
   </section>
   <ContactBand />

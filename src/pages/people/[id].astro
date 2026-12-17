@@ -32,7 +32,7 @@ const work = (await publishedAssignments()).filter((a) => a.data.team.some((t) =
         <div class="prose">
           <Content />
           {work.length > 0 && (<>
-            <h2>Selected assignments with Centennial</h2>
+            <h2>Selected Assignments with Centennial</h2>
             <ul class="rows">{work.map((a) => <AssignmentRow a={a} />)}</ul>
           </>)}
         </div>

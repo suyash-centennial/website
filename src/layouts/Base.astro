@@ -50,7 +50,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script>
       const h = document.documentElement;
       if (h.classList.contains('anim')) {
-        const GROUPS = '.practices, .latest, .ccards, .sectors, .stages, .xgrid, .people, .grid-3, .grid-4';
+        const GROUPS = '.practices, .latest, .ccards, .sectors, .stages, .xgrid, .people, .grid-3, .grid-4, .dgrid, .values';
         const SINGLES = '.section-head, .pp-top > *, .outlook, .label.center';
         const els: HTMLElement[] = [];
         document.querySelectorAll<HTMLElement>(SINGLES).forEach((el) => { el.dataset.rv = ''; els.push(el); });
@@ -76,9 +76,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           const m = (b.textContent ?? '').match(/^(\d+)(.*)$/);
           if (!m) return;
           const end = +m[1], suffix = m[2];
-          const t0 = performance.now(), dur = 1300;
+          const t0 = performance.now(), dur = 2600;
           const tick = (t: number) => {
-            const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+            const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 2);
             b.textContent = Math.round(end * e) + suffix;
             if (k < 1) requestAnimationFrame(tick);
           };

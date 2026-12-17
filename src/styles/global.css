@@ -961,3 +961,29 @@ a.wc-in:hover .wc-title { color: var(--blue); }
   .jform { padding: 22px 18px; }
 }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.aside-logos { display: flex; gap: 12px; align-items: center; margin: 0 0 10px; }
+.aside-logos img { height: 34px; width: auto; max-width: 140px; object-fit: contain; }
+.stages .st-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.stages .st-list li { display: block; padding: 0; border: 0; font-size: 15.5px; line-height: 1.45; color: var(--body); }
+.stages .st-list li::before { content: none; }
+
+/* About: values as a quiet five-part strip under the mission; distinguishing strengths as icon cards */
+.values-block { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }
+.values-block h2 { margin: 0 0 28px; }
+.values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); counter-reset: v; }
+.values li { counter-increment: v; padding: 0 22px; border-left: 1px solid var(--chip); display: grid; gap: 8px; align-content: start; }
+.values li:first-child { padding-left: 0; border-left: 0; }
+.values li::before { content: counter(v, decimal-leading-zero); font-family: var(--serif); font-size: 14px; letter-spacing: .08em; color: var(--accent-ink); }
+.values b { font-family: var(--serif); font-weight: 600; font-size: 18px; line-height: 1.3; color: var(--heading); }
+.values span { font-size: 15px; line-height: 1.55; color: var(--body); }
+.dgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.dgrid li { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 26px 24px 24px; display: grid; gap: 10px; align-content: start; }
+.d-ic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: #fff; margin-bottom: 6px; }
+.dgrid b { font-family: var(--serif); font-weight: 600; font-size: 19px; color: var(--heading); }
+.dgrid span:last-child { font-size: 15.5px; line-height: 1.55; color: var(--body); }
+@media (max-width: 1000px) {
+  .values { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+  .values li, .values li:first-child { padding: 0 0 0 16px; border-left: 2px solid var(--accent); }
+  .dgrid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) { .values, .dgrid { grid-template-columns: 1fr; } }

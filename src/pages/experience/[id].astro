@@ -19,6 +19,8 @@ const team = d.team.length ? await getEntries(d.team) : [];
 const pubs = PUBLICATIONS.filter((p) => p.assignment === a.id);
 const pdf = reportFor(a.id);
 const related = (await publishedAssignments()).filter((x) => x.id !== a.id && x.data.client === d.client).slice(0, 5);
+import { CLIENT_LOGOS } from '../../data/client-logos';
+const logo = CLIENT_LOGOS[a.data.client];
 ---
 <Base title={d.title} description={`${d.title}. ${d.office ?? d.client}. Centennial Advisory.`}>
   <PageHero title={d.title} crumb={{ href: '/experience/', label: 'Our Work' }}>
@@ -35,7 +37,7 @@ const related = (await publishedAssignments()).filter((x) => x.id !== a.id && x.
         <div class="prose"><Content /></div>
         <aside class="aside">
           {pubs.length > 0 && <a class="aside-cover" href={pdf ?? pubs[0].url} target="_blank" rel="noopener" aria-label={`Open ${pubs[0].title}`}><Cover id={a.id} title={pubs[0].title} publisher={pubs[0].publisher} year={pubs[0].year} /></a>}
-          <h2>Client</h2><p>{d.client}{d.office && <><br />{d.office}</>}</p>
+          <h2>Client</h2>{logo && <p class="aside-logos">{logo.files.map((f) => <img src={`/images/institutions/${f}.png`} alt="" />)}</p>}<p>{d.client}{d.office && <><br />{d.office}</>}</p>
           <h2>Service</h2><p>{d.line}</p>
           {years(a) && (<><h2>Period</h2><p>{years(a)}</p></>)}
           {pubs.length > 0 && (<><h2>Published report</h2><ul>{pubs.map((p) => <li><a href={pdf ?? p.url} target="_blank" rel="noopener">{p.title}</a> <span class="pmeta">({p.publisher}, {p.year})</span></li>)}</ul></>)}
